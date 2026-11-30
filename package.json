@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-placement.mjs",
+    "build": "vite build && node scripts/prerender-placement.mjs && node scripts/prerender-shop.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "images": "node scripts/optimize-images.mjs",

@@ -1,11 +1,13 @@
 /**
  * Regenerates public/sitemap.xml: static routes + one URL per artwork in
- * PraShree-Products-Metadata/items.json. Run after adding artworks or routes:
+ * PraShree-Products-Metadata/items.json, plus every enabled shop product in
+ * src/data/shop.js. Run after adding artworks, products or routes:
  *   npm run seo:sitemap
  * (Published blog posts live only in the DB; list them here manually or
  * extend this script once posts exist.)
  */
 import { readFileSync, writeFileSync } from 'node:fs'
+import { enabledProducts } from '../src/data/shop.js'
 
 const SITE = 'https://www.prashreearts.com'
 const items = JSON.parse(readFileSync('PraShree-Products-Metadata/items.json', 'utf8'))
@@ -36,9 +38,10 @@ const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...staticRoutes.map((r) => url(r.path, r.priority)),
+  ...enabledProducts().map((p) => url(`/shop/${p.id}`, '0.8')),
   ...items.map((i) => url(`/products/${i.id}`, '0.8')),
   '</urlset>',
 ].join('\n')
 
 writeFileSync('public/sitemap.xml', xml + '\n')
-console.log(`sitemap: ${staticRoutes.length} routes + ${items.length} artworks`)
+console.log(`sitemap: ${staticRoutes.length} routes + ${enabledProducts().length} shop products + ${items.length} artworks`)

@@ -1,89 +1,264 @@
 /**
- * Digital products sold through Topmate. /shop renders every entry in
- * `digitalProducts`; adding a product = adding an entry here (plus images
- * under public/images/<folder>/).
+ * The shop's single source of truth. Every shop UI — /shop grid, product
+ * pages, announcement bar, Home band, workshop-page cards, sitemap — renders
+ * from `products` below. Adding the next digital product = one new entry
+ * here (plus its images under public/images/<folder>/).
  *
- * Prices on this site are display-only — the charge happens on Topmate, so
- * when a launch window ends the Topmate price must be changed there too.
+ * `enabled: false` hides a product everywhere (listing, product page, promos,
+ * sitemap) without deleting it. Prices here are display-only: the charge
+ * happens on Topmate, so a price change must be made on Topmate too.
  */
 
-/** The one place the Topmate checkout link lives. */
-export const TOPMATE_URL = 'https://topmate.io/prashreearts/2434025'
+/* ── Topmate checkout links — one entry per product, nowhere else ── */
+export const TOPMATE_WALLPAPERS_URL = 'https://topmate.io/prashreearts/2434686'
+export const TOPMATE_CALENDAR_URL = 'https://topmate.io/prashreearts/2434025'
 
 export const SHOP_CONTACT_EMAIL = 'monica@prashreearts.com'
 
 /** Every Topmate link: new tab, no opener. Spread onto <a>. */
 export const externalLinkProps = { target: '_blank', rel: 'noopener noreferrer' }
 
+const COLOUR_THEMES = [
+  'Classic Cream & Gold',
+  'Royal Plum & Gold',
+  'Emerald & Gold',
+  'Midnight Navy & Gold',
+  'Blush & Maroon',
+]
+
+/* ── Abundance Wallpapers 2027 ── */
+export const abundanceWallpapers2027 = {
+  id: 'abundance-wallpapers-2027',
+  enabled: true,
+  sortOrder: 1,
+  layout: 'wallpapers',
+  name: 'Abundance Wallpapers 2027',
+  brand: 'PraShree Arts',
+  tagline: 'Your lock screen can do more ✨',
+  description:
+    '12 hand-drawn mandalas, one for every month of 2027, each with its own energy and an affirmation for money, growth and positivity.',
+  price: 99,
+  buyUrl: TOPMATE_WALLPAPERS_URL,
+  includes: [
+    '60 phone wallpapers (12 months × 5 colour themes), sized for all modern phones, with the top left clear for the lock-screen clock',
+    '60 desktop wallpapers (2560 × 1440)',
+    '5 colour themes: Classic Cream & Gold, Royal Plum & Gold, Emerald & Gold, Midnight Navy & Gold, Blush & Maroon',
+    'A "Start Here" PDF guide for iPhone, Android, Windows and Mac',
+    'Instant download after purchase',
+  ],
+  themes: COLOUR_THEMES,
+  energies: [
+    { month: 'Jan', energy: 'New Beginnings' },
+    { month: 'Feb', energy: 'Patience' },
+    { month: 'Mar', energy: 'Growth' },
+    { month: 'Apr', energy: 'Gratitude' },
+    { month: 'May', energy: 'Direction' },
+    { month: 'Jun', energy: 'Discipline' },
+    { month: 'Jul', energy: 'Flow' },
+    { month: 'Aug', energy: 'Grace' },
+    { month: 'Sep', energy: 'Optimism' },
+    { month: 'Oct', energy: 'Victory' },
+    { month: 'Nov', energy: 'Light' },
+    { month: 'Dec', energy: 'Fulfilment' },
+  ],
+  checkoutNote: 'Secure checkout & instant download via Topmate (UPI, cards)',
+  ctaLabel: 'Download Now – ₹99',
+  seo: {
+    // SEO.jsx appends " | PraShree Arts"
+    title: 'Abundance Wallpapers 2027 – Mandala Phone & Desktop Wallpapers',
+    description:
+      '12 hand-drawn mandala wallpapers for 2027, each with a monthly energy and affirmation. 120 phone and desktop files in 5 colour themes. ₹99, instant download.',
+    keywords: ['mandala wallpaper', 'mandala phone wallpaper', 'abundance wallpaper 2027', 'affirmation wallpaper', 'lock screen wallpaper India', 'mandala desktop wallpaper'],
+  },
+  workshopLink: {
+    text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
+    to: '/workshops',
+  },
+  // small card on /learn and /workshops (the workshop booking stays the main CTA)
+  promo: {
+    title: 'Take the practice with you: Abundance Wallpapers 2027',
+    body: '12 hand-drawn mandalas with a monthly energy & affirmation for your screens.',
+    cta: 'View wallpapers',
+  },
+  // site-wide announcement bar copy (which product is announced: see `announcement` below)
+  announce: {
+    lead: '✨ New:',
+    text: 'Abundance Wallpapers 2027, 120 mandala wallpapers for ₹99',
+    // phones: two fixed lines that fit at 320 px in any font (no reflow when Karla loads)
+    short: ['Abundance Wallpapers 2027', '120 wallpapers for ₹99'],
+    cta: 'Get them',
+  },
+  faq: [
+    {
+      q: 'How do I set it as my wallpaper?',
+      a: 'The "Start Here" guide in your download walks through it step by step. On iPhone: Photos → Share → Use as Wallpaper. On Android: Gallery → Set as wallpaper.',
+    },
+    { q: 'Will it fit my phone?', a: 'Yes. The phone wallpapers are sized for all modern phones.' },
+    {
+      q: 'Can I share the files?',
+      a: "They're for your personal use only. Please don't resell or share the files.",
+    },
+  ],
+  // Instagram reel — not posted yet; the page shows the reel link once this is set
+  reelUrl: null,
+  images: {
+    hero: {
+      src: '/images/wallpapers-2027/Wallpapers_Topmate_cover_1.png',
+      width: 1280, height: 780,
+      // one alt for the art-directed <picture> (wide cover on tablet/desktop, tall reel cover on phones)
+      alt: 'Abundance Wallpapers 2027: hand-drawn ink mandala wallpapers shown on phone screens, in cream, plum, emerald, navy and blush themes',
+    },
+    heroMobile: {
+      src: '/images/wallpapers-2027/Reel_Cover_Abundance_Wallpapers_2027.png',
+      width: 1080, height: 1920,
+      alt: 'A phone lock screen with the January "New Beginnings" mandala from Abundance Wallpapers 2027 under the clock',
+    },
+    desktop: {
+      src: '/images/wallpapers-2027/Wallpapers_Topmate_cover_2.png',
+      width: 1280, height: 780,
+      alt: 'A laptop showing the desktop version of an Abundance Wallpapers 2027 mandala',
+    },
+    thumbnail: {
+      src: '/images/wallpapers-2027/Wallpapers_Topmate_thumbnail.png',
+      width: 600, height: 600,
+      alt: 'Abundance Wallpapers 2027 by PraShree Arts',
+    },
+  },
+}
+
+/* ── Mandala Calendar 2027 — ON HOLD (artwork being replaced) ── */
 export const mandalaCalendar2027 = {
-  slug: 'mandala-calendar-2027',
+  id: 'mandala-calendar-2027',
+  enabled: false, // ← flip to true to bring the calendar back everywhere
+  sortOrder: 2,
+  layout: 'calendar',
   name: 'Mandala Calendar 2027',
   brand: 'PraShree Arts',
-  buyUrl: TOPMATE_URL,
-  regularPrice: 299,
+  tagline: 'Twelve hand-drawn ink mandalas to carry you through the year.',
+  description:
+    'Twelve hand-drawn ink mandalas, a theme and an abundance quote for every month, five colour themes, as an A4 print-ready PDF.',
+  price: 299, // regular price
   launchPrice: 199,
   // launch price runs to 31 Dec 2026 23:59 IST inclusive → ends at midnight IST
   launchEndsAt: '2027-01-01T00:00:00+05:30',
   launchEndsLabel: '31 December 2026, 23:59 IST',
-  tagline: 'Twelve hand-drawn ink mandalas to carry you through the year.',
-  included: [
+  buyUrl: TOPMATE_CALENDAR_URL,
+  ctaLabel: 'Buy now',
+  seo: {
+    title: 'Mandala Calendar 2027 – Printable A4 Mandala Calendar',
+    description:
+      'Mandala Calendar 2027: 12 hand-drawn ink mandalas, monthly abundance quotes, 5 colour themes. A4 print-ready PDF by PraShree Arts.',
+    keywords: ['mandala calendar 2027', 'printable mandala calendar', 'hand-drawn mandala calendar', 'A4 printable calendar 2027'],
+  },
+  includes: [
     '12 original hand-drawn ink mandalas, one per month',
     'A theme and an abundance quote (money, investment & growth) for every month',
     'Monthly date grids',
     '5 colour themes',
     'A4 print-ready PDF — print at home, or order printed copies by email',
   ],
-  themes: [
-    'Classic Cream & Gold',
-    'Royal Plum & Gold',
-    'Emerald & Gold',
-    'Midnight Navy & Gold',
-    'Blush & Maroon',
-  ],
+  themes: COLOUR_THEMES,
   bonus: {
     discount: '10% off',
     workshops: ['Mandala Art', 'Sound Healing', 'Janur Art'],
   },
+  promo: {
+    title: 'Mandala Calendar 2027: 10% off these workshops',
+    body: 'The calendar comes with 10% off Mandala Art, Sound Healing and Janur Art workshops. Twelve hand-drawn ink mandalas as an A4 print-ready PDF.',
+    cta: 'See the calendar',
+  },
+  announce: {
+    lead: 'New:',
+    text: 'Mandala Calendar 2027, launch price ₹199 until 31 Dec',
+    short: ['Mandala Calendar 2027', '₹199 until 31 Dec'],
+    cta: 'See it',
+    until: '2027-01-01T00:00:00+05:30', // the bar stops when the launch price ends
+  },
   images: {
     hero: {
       src: '/images/calendar-2027/topmate_cover_1_hero.png',
+      width: 1280, height: 780,
       alt: 'Mandala Calendar 2027 cover: the January page with a hand-drawn ink mandala, shown in cream, navy and plum themes',
     },
     themes: {
       src: '/images/calendar-2027/topmate_cover_2_themes.png',
+      width: 1280, height: 780,
       alt: 'The calendar in its five colour themes: Classic Cream & Gold, Royal Plum & Gold, Emerald & Gold, Midnight Navy & Gold, Blush & Maroon',
     },
     inside: {
       src: '/images/calendar-2027/topmate_cover_3_inside.png',
+      width: 1280, height: 780,
       alt: 'The twelve hand-drawn ink mandalas, one for each month, beside a list of what is inside the calendar',
     },
     thumbnail: {
       src: '/images/calendar-2027/topmate_thumbnail.png',
+      width: 600, height: 600,
       alt: 'Mandala Calendar 2027 by PraShree Arts: an ink mandala on a cream cover',
     },
   },
 }
 
-export const digitalProducts = [mandalaCalendar2027]
+/**
+ * The site-wide announcement bar (above the navbar on every public page).
+ * Points at one product; the bar shows only while `enabled` is true, that
+ * product is enabled, and its `announce.until` (if any) hasn't passed.
+ */
+export const announcement = {
+  enabled: true,
+  productId: 'abundance-wallpapers-2027',
+}
 
-/** Is the launch window still open at `now`? */
+/** Every product, enabled or not, in display order. */
+export const products = [abundanceWallpapers2027, mandalaCalendar2027]
+  .sort((a, b) => a.sortOrder - b.sortOrder)
+
+/** Products that may be shown or sold right now. */
+export function enabledProducts(list = products) {
+  return list.filter((p) => p.enabled)
+}
+
+/** An enabled product by id, or null (disabled products are treated as absent). */
+export function getProduct(id, list = products) {
+  return list.find((p) => p.id === id && p.enabled) ?? null
+}
+
+/** Is a launch window still open at `now`? Products without one never are. */
 export function isLaunchPrice(product, now = new Date()) {
+  if (!product.launchEndsAt) return false
   return new Date(now).getTime() < new Date(product.launchEndsAt).getTime()
 }
 
-/** The price to show at `now`, plus the struck-through regular price during launch. */
+/** The price to show at `now`, plus the struck-through regular price during a launch. */
 export function priceAt(product, now = new Date()) {
   const launch = isLaunchPrice(product, now)
   return {
-    price: launch ? product.launchPrice : product.regularPrice,
-    compareAt: launch ? product.regularPrice : null,
+    price: launch ? product.launchPrice : product.price,
+    compareAt: launch ? product.price : null,
     isLaunch: launch,
   }
 }
 
-/** Prefilled mailto for printed copies. */
+/** Prefilled mailto for printed copies (calendar). */
 export function printedCopiesMailto(product) {
   const subject = `Printed copies — ${product.name}`
   const body = `Hello Monica,\n\nI'd like printed copies of the ${product.name}.\n\nTheme:\nNumber of copies:\nDelivery city / PIN code:\n\nThank you.`
   return `mailto:${SHOP_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+/**
+ * The product the bar should announce at `now`, or null. Disabled products,
+ * a switched-off bar and an expired `until` all return null.
+ */
+export function activeAnnouncement(now = new Date(), cfg = announcement, list = products) {
+  if (!cfg.enabled) return null
+  const product = getProduct(cfg.productId, list)
+  if (!product?.announce) return null
+  const { until } = product.announce
+  if (until && new Date(now).getTime() >= new Date(until).getTime()) return null
+  return product
+}
+
+/** Enabled products that carry a workshop-page promo card, in display order. */
+export function workshopPromos(list = products) {
+  return enabledProducts(list).filter((p) => p.promo)
 }
