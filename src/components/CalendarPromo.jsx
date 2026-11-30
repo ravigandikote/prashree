@@ -12,6 +12,7 @@ import { trackEvent } from '../lib/analytics'
  */
 export default function CalendarPromo({ placement = 'home' }) {
   const { price, compareAt, isLaunch } = priceAt(cal)
+  if (!cal.enabled) return null // calendar on hold — see src/data/shop.js
 
   return (
     <section className="bg-paper border-b border-mist py-16 md:py-24" aria-labelledby="calendar-promo-title">
@@ -58,61 +59,10 @@ export default function CalendarPromo({ placement = 'home' }) {
               <a
                 href={cal.buyUrl}
                 {...externalLinkProps}
-                onClick={() => trackEvent('shop_buy_click', { product: cal.slug, placement })}
+                onClick={() => trackEvent('shop_buy_click', { product: cal.id, placement })}
                 className="inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3 text-base font-medium uppercase tracking-label no-underline border border-ink text-ink bg-transparent hover:bg-ink hover:text-white transition-colors"
               >
                 Buy now <ArrowUpRight size={18} aria-hidden="true" />
-                <span className="sr-only">(opens Topmate in a new tab)</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/**
- * Compact cross-link for the workshop pages: thumbnail + the 10% workshop
- * bonus + links to /shop and Topmate. Wrapped in its own white section.
- */
-export function CalendarBonusCard({ placement }) {
-  const { price, compareAt, isLaunch } = priceAt(cal)
-  const [last, ...rest] = [...cal.bonus.workshops].reverse()
-  const workshopList = `${rest.reverse().join(', ')} and ${last}`
-
-  return (
-    <section className="bg-white pb-16 md:pb-20" aria-labelledby={`calendar-bonus-${placement}`}>
-      <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="border border-mist bg-paper p-5 sm:p-8 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-5 sm:gap-8 items-start">
-          <Link to="/shop" tabIndex={-1} aria-hidden="true" className="block w-28 sm:w-auto">
-            <ShopImage image={cal.images.thumbnail} width={600} height={600} aspect="aspect-square" compact />
-          </Link>
-          <div className="min-w-0">
-            <p className="text-small uppercase tracking-label text-graphite m-0 mb-2">From the shop</p>
-            <h2 id={`calendar-bonus-${placement}`} className="font-display text-h3 sm:text-h2 text-ink m-0">
-              {cal.name}: {cal.bonus.discount} these workshops
-            </h2>
-            <p className="mt-3 text-body text-graphite max-w-2xl">
-              The calendar comes with {cal.bonus.discount} {workshopList} workshops.
-              Twelve hand-drawn ink mandalas, an A4 print-ready PDF —{' '}
-              <span className="text-ink whitespace-nowrap">
-                {formatPrice(price)}
-                {compareAt && <s className="ml-1.5 text-ash">{formatPrice(compareAt)}</s>}
-              </span>
-              {isLaunch && <> until 31 Dec</>}.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-x-8 gap-y-1">
-              <Link to="/shop" className="inline-flex items-center gap-2 min-h-11 text-body text-ink no-underline border-b border-ink self-center">
-                See the calendar <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <a
-                href={cal.buyUrl}
-                {...externalLinkProps}
-                onClick={() => trackEvent('shop_buy_click', { product: cal.slug, placement })}
-                className="inline-flex items-center gap-2 min-h-11 text-body text-ink no-underline border-b border-ink self-center"
-              >
-                Buy now <ArrowUpRight size={16} aria-hidden="true" />
                 <span className="sr-only">(opens Topmate in a new tab)</span>
               </a>
             </div>

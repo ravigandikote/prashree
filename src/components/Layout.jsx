@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import Navbar from './Navbar'
-import CalendarLaunchBanner from './CalendarLaunchBanner'
+import AnnouncementBar from './AnnouncementBar'
 import Footer from './Footer'
 import ScrollToTop from './ScrollToTop'
 import StillnessButton from './stillness/StillnessButton'
@@ -15,7 +15,7 @@ export default function Layout() {
       >
         Skip to content
       </a>
-      <CalendarLaunchBanner />
+      <AnnouncementBar />
       <Navbar />
       <main id="main" className="min-h-screen">
         <Outlet />

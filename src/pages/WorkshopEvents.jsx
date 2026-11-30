@@ -7,7 +7,7 @@ import Button from '../components/Button'
 import { EnquiryModal } from '../components/EnquiryForm'
 import { getActiveWorkshops } from '../lib/supabase'
 import { fallbackWorkshops } from '../data/workshopEvents'
-import { CalendarBonusCard } from '../components/CalendarPromo'
+import ProductPromoCards from '../components/ProductPromoCards'
 
 export default function WorkshopEvents() {
   const [workshops, setWorkshops] = useState(null)
@@ -154,8 +154,8 @@ export default function WorkshopEvents() {
         </div>
       </section>
 
-      {/* ── Calendar bonus: 10% off workshops ── */}
-      <CalendarBonusCard placement="workshops" />
+      {/* ── From the shop (cards from src/data/shop.js) ── */}
+      <ProductPromoCards placement="workshops" />
 
       <EnquiryModal
         open={!!booking}

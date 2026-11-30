@@ -6,6 +6,14 @@
       "destination": "/placement.html"
     },
     {
+      "source": "/shop",
+      "destination": "/shop.html"
+    },
+    {
+      "source": "/shop/abundance-wallpapers-2027",
+      "destination": "/shop/abundance-wallpapers-2027.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
