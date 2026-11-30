@@ -14,7 +14,7 @@ const navLinks = [
   { to: '/learn', label: 'Learn' },
   { to: '/workshops', label: 'Workshops' },
   { to: '/studio', label: 'Studio' },
-  { to: '/blog', label: 'Blog' },
+  { to: '/shop', label: 'Shop' },
   { to: '/contact', label: 'Contact' },
 ]
 

@@ -6,6 +6,7 @@ import { SectionHeading } from '../components/UI'
 import Button from '../components/Button'
 import Photo from '../components/Photo'
 import { EnquiryModal } from '../components/EnquiryForm'
+import { CalendarBonusCard } from '../components/CalendarPromo'
 import { offerings, workshops, doorstepAudiences } from '../data/learn'
 
 const fadeUp = {
@@ -193,6 +194,9 @@ export default function Learn() {
           </div>
         </div>
       </section>
+
+      {/* ── Calendar bonus: 10% off workshops ── */}
+      <CalendarBonusCard placement="learn" />
 
       {/* ── At your doorstep ── */}
       <section id="doorstep" className="bg-ink text-white py-20 md:py-28">
