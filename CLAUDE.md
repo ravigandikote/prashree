@@ -31,7 +31,7 @@ npm run dev       # Vite dev server on port 3000
 npm run build     # vite build → dist/
 npm run preview   # preview production build
 npm run lint      # eslint (flat config, react-hooks + react-refresh)
-npm test          # vitest (catalog, events, mandala, vastu data)
+npm test          # vitest (catalog, events, mandala, vastu, audio, stillness, shop)
 npm run artworks:sql / vastu:sql   # regenerate the catalogue / Vastu seed SQL from the JSON sources
 ```
 
@@ -69,6 +69,7 @@ Founder/Community sections, enquiry CTA. All static; no Supabase fallbacks. Late
 | `/studio` | **Mandala Studio (2026-08-21)** — teaching-first drafting tool built in six phases. mm-true SVG stage (viewBox = paper), stepper mirroring the taught order (paper → centre → circles → radial lines → patterns → download). Pure logic in `src/lib/mandala/` (geometry, state+50-step undo/redo history with tweak coalescing, templates, exporter, patterns) — 37 Vitest tests incl. per-motif rotation-symmetry proofs and mm→pt scaling. 49 tileable motifs in 7 families (Petals & leaves, Line work, Geometry, Dots & pebbles, Scallops & arches, **Florals**, **Weave & lattice** — the last two added 2026-09 from a second batch of Monica's reference mandalas: swept/pinwheel lotus, contour petals, serrated fronds, daisies and blooms, vesica lattice, rosette net, basket weave, ribbed scales, onion arches, feather rays, coil clusters, nested squares, hatched triangles, bead chains, stippled cells); A/B sector alternation; per-ring weights fine/medium/bold; **density-aware tiling** (repeatsForCell keeps motif cells ~square, so outer rings carry more repeats — always a multiple of the sector count — instead of stretching). Export: vector PDF (jsPDF+svg2pdf, exact paper MediaBox), PNG 300 DPI, SVG; guides-only "print and fill by hand" is first-class. Templates: localStorage + JSON file import/export + autosave/resume + **PraShree starters** from `mandala_templates` (migration `20260821_mandala_templates.sql`, curated in `/admin/templates`). Examples strip links the 10 reference artworks. UI in `src/components/studio/` (canvas w/ zoom-pan + draggable centre + annulus ring hit areas, panels, pattern bottom-sheet on mobile) | `getStarterTemplates` |
 | `/blog` | `pages/Blog.jsx` — **new Phase 6**: editorial list of published posts (cover, date, tags, excerpt); EmptyState until posts exist | `getPublishedPosts` |
 | `/blog/:slug` | `pages/BlogPost.jsx` — serif reading layout (`.prose-post`), markdown via `marked` + `DOMPurify`, keyed remount per slug | `getPostBySlug` |
+| `/shop` | `pages/Shop.jsx` — **Shop: digital editions (2026-11-30)**, built to hold more digital products later (renders every entry of `digitalProducts` in `src/data/shop.js`). Today: **Mandala Calendar 2027** (hero with cover + price + Buy, What's included + inside image, five-theme image + numbered list, printed copies `mailto:` with prefilled body, 10% workshop bonus → /workshops + /learn, ink closing band). Buy links go to Topmate (`TOPMATE_URL` — the single constant), always `target="_blank" rel="noopener noreferrer"` (`externalLinkProps`), analytics event `shop_buy_click` {product, placement}. Price ₹199 launch / ₹299 regular: `priceAt()` switches at `launchEndsAt` = 2027-01-01T00:00+05:30 (31 Dec 23:59 IST inclusive; Vitest-covered) — **display only, the Topmate price must be changed by hand on 1 Jan**. Product JSON-LD with `priceValidUntil` during launch. Images in `public/images/calendar-2027/` (topmate_cover_1_hero / _2_themes / _3_inside 1280×780, topmate_thumbnail 600×600) via `components/ShopImage.jsx` (no grayscale; paper placeholder if a file is missing) | static |
 | `/faq` | `pages/FAQ.jsx` — **new 2026-09-07**: accordion of 15 questions in 3 groups (data `src/data/faq.js`, [[ ]] for delivery), FAQPage JSON-LD | static |
 | `/privacy` | `pages/Privacy.jsx` — describes what the forms actually collect, where it is stored, and the consent-gated analytics | static |
 | `/terms` | `pages/Terms.jsx` — enquiry-not-checkout basis, copyright, Studio licence; [[ ]] for delivery/cancellation/GST | static |
@@ -98,7 +99,12 @@ SVG placeholder, formatPrice), `PdfViewer` (object + download fallback), `Intere
 ticked **Featured** in /admin/products, falling back to the bundled Drishti
 row; bespoke pitch copy per slug in `FEATURE_COPY`, otherwise a line built
 from the piece's own fields so featuring anything else can't invent claims;
-links to /products).
+links to /products). Shop (2026-11-30): `CalendarLaunchBanner` (ink strip
+above the Navbar — not sticky — while `priceAt().isLaunch`; hidden on /shop;
+✕ remembered under `prashree-banner-calendar-2027`), `CalendarPromo` (default:
+cream band on Home after FeaturedArtwork; named `CalendarBonusCard`: compact
+10%-off-workshops card on /learn before the doorstep section and at the foot
+of /workshops), `ShopImage`.
 
 Contexts: `AuthContext` (Supabase session) — CartContext deleted with the shop flow.
 Libs: `lib/supabase.js` (client + query/CRUD helpers incl. interests/enquiries/posts/
@@ -278,7 +284,9 @@ ProductDetail's Vastu block now shows `placement_detail` (falling back to
 `vastu_note`) plus "See what else belongs on a <dir> wall →" links to
 `/placement?direction=<slug>` for primary and secondary. Catalogue `dir` filter
 matches primary OR secondary (`catalog.js` passes/facetCounts/facetValues, tested).
-Nav: "Placement" after Artworks; desktop nav now from **xl** (nine links + the
+Nav (2026-11-30: **Blog swapped for Shop** in the navbar — Blog stays in the
+footer Explore list and Home's latest-posts section; footer Studio gained
+"Mandala Calendar 2027" → /shop). Nav: "Placement" after Artworks; desktop nav now from **xl** (nine links + the
 sound toggle need 1280; Home is dropped from the desktop row, the logo is Home)
 with `gap-5` (the 1200 px content cap leaves no room for more), hamburger below xl; footer Explore gained "Find your direction" and its grid is
 `sm:2 lg:4` (the md:4 grid pushed the email link past 768 px). Admin:
@@ -402,7 +410,7 @@ localStorage; `<CookieConsent />` shows the banner only while the choice is
 null **and** an ID is configured; `<Analytics />` injects gtag after consent and
 fires a `page_view` per react-router navigation (`send_page_view: false`,
 /admin excluded). Conversion events: `interest_submitted`, `enquiry_submitted`,
-`catalogue_download`.
+`catalogue_download`, `shop_buy_click`.
 
 ## Existing integrations
 
@@ -474,3 +482,10 @@ uploaded from /admin, in the browser by `src/lib/watermark.js` (same treatment;
 pdf-lib is a runtime dep, lazily imported, and the PDF keyword tag makes
 re-stamping a no-op). Never invent prices, product names,
 or biographical facts; wrap placeholder copy in `[[ ]]`.
+
+**Shop exception (2026-11-30, user decision):** shop product images
+(`ShopImage`) are shown exactly as supplied — no grayscale — because the
+calendar covers carry the colour themes the buyer chooses between. The site's
+own UI on /shop and the promos stays ink/paper: the brief's gold #b58c3d is
+**not** a site token; gold appears only inside the supplied images. Mandala
+artwork inside those images is never tinted or recoloured.

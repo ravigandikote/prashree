@@ -7,6 +7,7 @@ import { SectionHeading } from '../components/UI'
 import Button from '../components/Button'
 import Photo from '../components/Photo'
 import FeaturedArtwork from '../components/FeaturedArtwork'
+import CalendarPromo from '../components/CalendarPromo'
 import { getPublishedPosts } from '../lib/supabase'
 import { formatDate } from '../lib/format'
 import logo from '../assets/logo.png'
@@ -109,6 +110,9 @@ export default function Home() {
 
       {/* ── Featured artwork ── */}
       <FeaturedArtwork />
+
+      {/* ── Shop: Mandala Calendar 2027 ── */}
+      <CalendarPromo placement="home" />
 
       {/* ── Artworks & Products ── */}
       <section className="bg-white py-20 md:py-28">

@@ -27,6 +27,7 @@ const FAQ = lazy(() => import('./pages/FAQ'))
 const Placement = lazy(() => import('./pages/Placement'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const Terms = lazy(() => import('./pages/Terms'))
+const Shop = lazy(() => import('./pages/Shop'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
@@ -78,6 +79,7 @@ export default function App() {
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/faq" element={<FAQ />} />
                   <Route path="/placement" element={<Placement />} />
+                  <Route path="/shop" element={<Shop />} />
                   {SoundLab && <Route path="/dev/sound" element={<SoundLab />} />}
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="/terms" element={<Terms />} />
