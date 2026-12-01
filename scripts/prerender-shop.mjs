@@ -87,9 +87,10 @@ for (const p of listed) {
 <h1>${esc(p.name)}</h1>
 <p>${esc(p.tagline)}</p>
 <p>${esc(p.description)}</p>
-<p>${inr(priceAt(p).price)} — <a href="${esc(p.buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.ctaLabel || 'Buy now')}</a></p>
+<p>${inr(priceAt(p).price)}${priceAt(p).compareAt ? ` (regular ${inr(priceAt(p).compareAt)})` : ''} — <a href="${esc(p.buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.ctaLabel || 'Buy now')}</a></p>
 <h2>What's included</h2>
 <ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+${p.suits ? `<h2>Three suits</h2><ul>${p.suits.map((x) => `<li>${esc(x.name)}: ${esc(x.about)}</li>`).join('')}</ul>` : ''}
 ${p.energies ? `<h2>12 energies</h2><ul>${p.energies.map((e) => `<li>${esc(e.month)} · ${esc(e.energy)}</li>`).join('')}</ul>` : ''}
 ${p.faq ? `<h2>Good to know</h2>${p.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}` : ''}
 </main>`,

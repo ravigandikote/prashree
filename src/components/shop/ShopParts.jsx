@@ -1,7 +1,9 @@
-import { ArrowUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
+import ShopImage from '../ShopImage'
 import { formatPrice } from '../../lib/format'
 import { trackEvent } from '../../lib/analytics'
-import { externalLinkProps, priceAt } from '../../data/shop'
+import { externalLinkProps, pairedProducts, priceAt } from '../../data/shop'
 
 /**
  * Topmate checkout link — always a new tab with noopener noreferrer.
@@ -48,5 +50,100 @@ export function Price({ product, size = 'lg', tone = 'dark' }) {
         </p>
       )}
     </div>
+  )
+}
+
+export function Eyebrow({ children, className = '' }) {
+  return <p className={`text-small uppercase tracking-label text-graphite mb-3 ${className}`}>{children}</p>
+}
+
+/** "Good to know" accordion from `product.faq`. */
+export function Faq({ product }) {
+  if (!product.faq?.length) return null
+  return (
+    <section className="bg-white py-16 md:py-24" aria-labelledby="faq-title">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Eyebrow>Questions</Eyebrow>
+        <h2 id="faq-title" className="font-display text-display-sm text-ink m-0">Good to know</h2>
+        <div className="mt-8 border-t border-mist">
+          {product.faq.map((item) => (
+            <details key={item.q} className="group border-b border-mist">
+              <summary className="flex items-start justify-between gap-6 py-5 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <span className="font-display text-h3 text-ink leading-snug">{item.q}</span>
+                <Plus size={18} aria-hidden="true" className="mt-1.5 shrink-0 text-graphite transition-transform duration-200 group-open:rotate-45" />
+              </summary>
+              <p className="pb-6 pr-10 m-0 text-body text-graphite">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** "Pairs beautifully with" row from `product.pairsWith` (enabled products only). */
+export function PairsWith({ product }) {
+  const items = pairedProducts(product)
+  if (!items.length) return null
+  return (
+    <section className="bg-white border-t border-mist py-16 md:py-20" aria-labelledby="pairs-title">
+      <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
+        <Eyebrow>From the shop</Eyebrow>
+        <h2 id="pairs-title" className="font-display text-display-sm text-ink m-0">Pairs beautifully with</h2>
+        <ul className="mt-8 list-none p-0 m-0 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((p) => {
+            const { price, compareAt } = priceAt(p)
+            const to = `/shop/${p.id}`
+            return (
+              <li key={p.id} className="border border-mist bg-paper grid grid-cols-[96px_1fr] sm:grid-cols-[120px_1fr] gap-4 p-4 items-center">
+                <Link to={to} tabIndex={-1} aria-hidden="true" className="block">
+                  <ShopImage
+                    image={p.images.thumbnail}
+                    width={p.images.thumbnail.width}
+                    height={p.images.thumbnail.height}
+                    aspect="aspect-square"
+                    compact
+                  />
+                </Link>
+                <div className="min-w-0">
+                  <h3 className="font-display text-[1.25rem] sm:text-h3 leading-snug text-ink m-0">
+                    <Link to={to} className="inline-block py-1 text-ink no-underline hover:underline underline-offset-4">{p.name}</Link>
+                  </h3>
+                  <p className="m-0 mt-1 flex items-baseline gap-2">
+                    <span className="font-display text-h3 text-ink">{formatPrice(price)}</span>
+                    {compareAt && <s className="text-base text-ash" aria-label={`Regular price ${formatPrice(compareAt)}`}>{formatPrice(compareAt)}</s>}
+                  </p>
+                  <Link
+                    to={to}
+                    aria-label={`View ${p.name}`}
+                    className="mt-2 inline-flex items-center gap-2 min-h-11 text-base font-medium uppercase tracking-label text-ink no-underline hover:underline underline-offset-4"
+                  >
+                    View <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/** Closing line linking to the workshops, from `product.workshopLink`. */
+export function WorkshopLine({ product }) {
+  if (!product.workshopLink) return null
+  return (
+    <section className="bg-paper border-t border-mist py-12 md:py-16">
+      <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <Link
+          to={product.workshopLink.to}
+          className="inline-block max-w-2xl py-2 font-display text-h3 md:text-h2 text-ink no-underline hover:underline underline-offset-4"
+        >
+          {product.workshopLink.text}
+          <ArrowRight size={20} aria-hidden="true" className="inline-block align-middle ml-2" />
+        </Link>
+      </div>
+    </section>
   )
 }

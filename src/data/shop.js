@@ -12,6 +12,7 @@
 /* ── Topmate checkout links — one entry per product, nowhere else ── */
 export const TOPMATE_WALLPAPERS_URL = 'https://topmate.io/prashreearts/2434686'
 export const TOPMATE_CALENDAR_URL = 'https://topmate.io/prashreearts/2434025'
+export const TOPMATE_CARDS_URL = 'https://topmate.io/prashreearts/2435983'
 
 export const SHOP_CONTACT_EMAIL = 'monica@prashreearts.com'
 
@@ -82,7 +83,7 @@ export const abundanceWallpapers2027 = {
   },
   // site-wide announcement bar copy (which product is announced: see `announcement` below)
   announce: {
-    lead: '✨ New:',
+    lead: '📱',
     text: 'Abundance Wallpapers 2027, 120 mandala wallpapers for ₹99',
     // phones: two fixed lines that fit at 320 px in any font (no reflow when Karla loads)
     short: ['Abundance Wallpapers 2027', '120 wallpapers for ₹99'],
@@ -101,6 +102,8 @@ export const abundanceWallpapers2027 = {
   ],
   // Instagram reel — not posted yet; the page shows the reel link once this is set
   reelUrl: null,
+  // "Pairs beautifully with" row (disabled products are skipped)
+  pairsWith: ['mandala-affirmation-cards'],
   images: {
     hero: {
       src: '/images/wallpapers-2027/Wallpapers_Topmate_cover_1.png',
@@ -126,11 +129,104 @@ export const abundanceWallpapers2027 = {
   },
 }
 
+/* ── Mandala Affirmation Cards ── */
+export const mandalaAffirmationCards = {
+  id: 'mandala-affirmation-cards',
+  enabled: true,
+  sortOrder: 2,
+  layout: 'cards',
+  name: 'Mandala Affirmation Cards',
+  brand: 'PraShree Arts',
+  tagline: 'Pull a card. Set your day. ✨',
+  description:
+    "36 printable affirmation cards featuring PraShree Arts' hand-drawn mandalas, in three suits: Abundance, Wellbeing and Peace & Love.",
+  // regular price, struck through while `salePrice` is set (same as on Topmate)
+  price: 299,
+  salePrice: 149,
+  buyUrl: TOPMATE_CARDS_URL,
+  // `accent` is used only as a thin rule + swatch on the suit block; text stays ink
+  suits: [
+    { name: 'Abundance', about: 'Money, growth and opportunity', accent: '#b58c3d' },
+    { name: 'Wellbeing', about: 'Body, mind and rest', accent: '#1f5a46' },
+    { name: 'Peace & Love', about: 'Heart, home and relationships', accent: '#5a2a56' },
+  ],
+  includes: [
+    'Print-ready A4 PDF: 9 cards per sheet, crop marks and matching card backs',
+    'Simple printing and cutting guide (home printer or print shop)',
+    'A daily ritual and a three-card spread',
+    'Bonus: all 36 cards as phone images for Stories or wallpaper',
+    'Instant download after purchase',
+  ],
+  caption: '36 cards · 12 mandalas · 3 suits',
+  checkoutNote: 'Secure checkout & instant download via Topmate (UPI, cards)',
+  ctaLabel: 'Get the Cards – ₹149',
+  seo: {
+    // SEO.jsx appends " | PraShree Arts"
+    title: 'Mandala Affirmation Cards – 36 Printable Cards',
+    description:
+      '36 printable affirmation cards with hand-drawn mandalas in three suits: Abundance, Wellbeing and Peace & Love. Print-ready A4 PDF, ₹149, instant download.',
+    keywords: ['mandala affirmation cards', 'printable affirmation cards', 'affirmation cards India', 'mandala cards', 'abundance affirmations', 'daily affirmation cards'],
+  },
+  faq: [
+    {
+      q: 'How do I print them?',
+      a: 'Print the A4 PDF on 250–300 gsm card at Actual size (100%). For double-sided cards, choose "flip on long edge" so the backs line up.',
+    },
+    {
+      q: 'Do I need a special printer?',
+      a: 'No. Any home printer works, or take the PDF to a local print shop.',
+    },
+    {
+      q: 'Can I share or resell them?',
+      a: "They're for your personal use only. Please don't resell or share the files.",
+    },
+  ],
+  pairsWith: ['abundance-wallpapers-2027'],
+  workshopLink: {
+    text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
+    to: '/workshops',
+  },
+  promo: {
+    title: 'Pull a card, set your day: Mandala Affirmation Cards',
+    body: '36 printable cards with hand-drawn mandalas, in three suits: Abundance, Wellbeing and Peace & Love.',
+    cta: 'View the cards',
+  },
+  announce: {
+    lead: '✨ New:',
+    text: 'Mandala Affirmation Cards, 36 printable cards for ₹149',
+    short: ['Mandala Affirmation Cards', '36 printable cards for ₹149'],
+    cta: 'Get them',
+  },
+  images: {
+    hero: {
+      src: '/images/affirmation-cards/Cards_Topmate_cover_1.png',
+      width: 1280, height: 780,
+      alt: 'Mandala Affirmation Cards: four printed cards fanned out, each with a black-and-white hand-drawn mandala, from the Wellbeing and Peace & Love suits',
+    },
+    grid: {
+      src: '/images/affirmation-cards/Cards_Topmate_cover_2.png',
+      width: 1280, height: 780,
+      alt: 'Twelve affirmation cards in rows, four from each suit, with mandalas and affirmations such as Overflow, Healing, Calm and Peace',
+    },
+    thumbnail: {
+      src: '/images/affirmation-cards/Cards_Topmate_thumbnail.png',
+      width: 600, height: 600,
+      alt: 'Mandala Affirmation Cards by PraShree Arts',
+    },
+  },
+  // QR to the Topmate page, for print/offline use (not shown on the site yet)
+  qr: {
+    src: '/images/affirmation-cards/QR_Mandala_Affirmation_Cards.png',
+    width: 820, height: 820,
+    alt: 'QR code linking to the Mandala Affirmation Cards on Topmate',
+  },
+}
+
 /* ── Mandala Calendar 2027 — ON HOLD (artwork being replaced) ── */
 export const mandalaCalendar2027 = {
   id: 'mandala-calendar-2027',
   enabled: false, // ← flip to true to bring the calendar back everywhere
-  sortOrder: 2,
+  sortOrder: 3,
   layout: 'calendar',
   name: 'Mandala Calendar 2027',
   brand: 'PraShree Arts',
@@ -200,16 +296,19 @@ export const mandalaCalendar2027 = {
 
 /**
  * The site-wide announcement bar (above the navbar on every public page).
- * Points at one product; the bar shows only while `enabled` is true, that
- * product is enabled, and its `announce.until` (if any) hasn't passed.
+ * Rotates through the products listed in `productIds`, in that order, using
+ * each product's `announce` copy. A product is skipped while it is disabled
+ * or after its `announce.until`; the bar disappears when none is left or
+ * `enabled` is false. One id = a static bar.
  */
 export const announcement = {
   enabled: true,
-  productId: 'abundance-wallpapers-2027',
+  productIds: ['mandala-affirmation-cards', 'abundance-wallpapers-2027'],
+  intervalMs: 5000, // desktop cross-fade; phones show one message per session
 }
 
 /** Every product, enabled or not, in display order. */
-export const products = [abundanceWallpapers2027, mandalaCalendar2027]
+export const products = [abundanceWallpapers2027, mandalaAffirmationCards, mandalaCalendar2027]
   .sort((a, b) => a.sortOrder - b.sortOrder)
 
 /** Products that may be shown or sold right now. */
@@ -228,14 +327,24 @@ export function isLaunchPrice(product, now = new Date()) {
   return new Date(now).getTime() < new Date(product.launchEndsAt).getTime()
 }
 
-/** The price to show at `now`, plus the struck-through regular price during a launch. */
+/**
+ * The price to show at `now`, plus the struck-through regular price: during a
+ * dated launch window (`launchPrice` + `launchEndsAt`), or for as long as an
+ * optional `salePrice` is set. Products with neither show `price` alone.
+ */
 export function priceAt(product, now = new Date()) {
-  const launch = isLaunchPrice(product, now)
-  return {
-    price: launch ? product.launchPrice : product.price,
-    compareAt: launch ? product.price : null,
-    isLaunch: launch,
+  if (isLaunchPrice(product, now)) {
+    return { price: product.launchPrice, compareAt: product.price, isLaunch: true }
   }
+  if (product.salePrice != null && product.salePrice < product.price) {
+    return { price: product.salePrice, compareAt: product.price, isLaunch: false }
+  }
+  return { price: product.price, compareAt: null, isLaunch: false }
+}
+
+/** The enabled products named in `product.pairsWith`, in that order. */
+export function pairedProducts(product, list = products) {
+  return (product.pairsWith ?? []).map((id) => getProduct(id, list)).filter(Boolean)
 }
 
 /** Prefilled mailto for printed copies (calendar). */
@@ -246,16 +355,15 @@ export function printedCopiesMailto(product) {
 }
 
 /**
- * The product the bar should announce at `now`, or null. Disabled products,
- * a switched-off bar and an expired `until` all return null.
+ * The products the bar should announce at `now`, in config order. Disabled
+ * products, a switched-off bar and an expired `until` are left out.
  */
-export function activeAnnouncement(now = new Date(), cfg = announcement, list = products) {
-  if (!cfg.enabled) return null
-  const product = getProduct(cfg.productId, list)
-  if (!product?.announce) return null
-  const { until } = product.announce
-  if (until && new Date(now).getTime() >= new Date(until).getTime()) return null
-  return product
+export function activeAnnouncements(now = new Date(), cfg = announcement, list = products) {
+  if (!cfg.enabled) return []
+  const t = new Date(now).getTime()
+  return (cfg.productIds ?? [])
+    .map((id) => getProduct(id, list))
+    .filter((p) => p?.announce && !(p.announce.until && t >= new Date(p.announce.until).getTime()))
 }
 
 /** Enabled products that carry a workshop-page promo card, in display order. */

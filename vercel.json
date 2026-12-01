@@ -14,6 +14,10 @@
       "destination": "/shop/abundance-wallpapers-2027.html"
     },
     {
+      "source": "/shop/mandala-affirmation-cards",
+      "destination": "/shop/mandala-affirmation-cards.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

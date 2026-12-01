@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Plus, PlayCircle } from 'lucide-react'
+import { ArrowLeft, PlayCircle } from 'lucide-react'
 import ShopImage from '../ShopImage'
-import { BuyButton, Price } from './ShopParts'
+import { BuyButton, Eyebrow, Faq, PairsWith, Price, WorkshopLine } from './ShopParts'
 import { externalLinkProps } from '../../data/shop'
 
 const fadeUp = {
@@ -41,10 +41,6 @@ function HeroPicture({ product }) {
       />
     </picture>
   )
-}
-
-function Eyebrow({ children, className = '' }) {
-  return <p className={`text-small uppercase tracking-label text-graphite mb-3 ${className}`}>{children}</p>
 }
 
 /** /shop/abundance-wallpapers-2027 */
@@ -148,39 +144,9 @@ export default function WallpapersProduct({ product }) {
         </div>
       </section>
 
-      {/* ── FAQ ── */}
-      <section className="bg-white py-16 md:py-24" aria-labelledby="faq-title">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Eyebrow>Questions</Eyebrow>
-          <h2 id="faq-title" className="font-display text-display-sm text-ink m-0">Good to know</h2>
-          <div className="mt-8 border-t border-mist">
-            {product.faq.map((item) => (
-              <details key={item.q} className="group border-b border-mist">
-                <summary className="flex items-start justify-between gap-6 py-5 min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <span className="font-display text-h3 text-ink leading-snug">{item.q}</span>
-                  <Plus size={18} aria-hidden="true" className="mt-1.5 shrink-0 text-graphite transition-transform duration-200 group-open:rotate-45" />
-                </summary>
-                <p className="pb-6 pr-10 m-0 text-body text-graphite">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Workshop line ── */}
-      {product.workshopLink && (
-        <section className="bg-paper border-t border-mist py-12 md:py-16">
-          <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <Link
-              to={product.workshopLink.to}
-              className="inline-block max-w-2xl py-2 font-display text-h3 md:text-h2 text-ink no-underline hover:underline underline-offset-4"
-            >
-              {product.workshopLink.text}
-              <ArrowRight size={20} aria-hidden="true" className="inline-block align-middle ml-2" />
-            </Link>
-          </div>
-        </section>
-      )}
+      <Faq product={product} />
+      <PairsWith product={product} />
+      <WorkshopLine product={product} />
     </article>
   )
 }
