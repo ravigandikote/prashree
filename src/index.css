@@ -46,6 +46,13 @@
 
   /* Content measure (~1200px) */
   --container-content: 75rem;
+
+  /* Header ticker: the track holds the messages twice and slides by one copy.
+     AnnouncementBar overrides the duration from the measured width. */
+  --animate-ticker: ticker 40s linear infinite;
+  @keyframes ticker {
+    to { transform: translateX(-50%); }
+  }
 }
 
 /* ── Base (layered so Tailwind utilities always win) ── */
