@@ -81,12 +81,10 @@ export const abundanceWallpapers2027 = {
     body: '12 hand-drawn mandalas with a monthly energy & affirmation for your screens.',
     cta: 'View wallpapers',
   },
-  // site-wide announcement bar copy (which product is announced: see `announcement` below)
+  // header ticker copy (which products appear, and in what order: src/data/announcements.js)
   announce: {
     lead: '📱',
     text: 'Abundance Wallpapers 2027, 120 mandala wallpapers for ₹99',
-    // phones: two fixed lines that fit at 320 px in any font (no reflow when Karla loads)
-    short: ['Abundance Wallpapers 2027', '120 wallpapers for ₹99'],
     cta: 'Get them',
   },
   faq: [
@@ -194,7 +192,6 @@ export const mandalaAffirmationCards = {
   announce: {
     lead: '✨ New:',
     text: 'Mandala Affirmation Cards, 36 printable cards for ₹149',
-    short: ['Mandala Affirmation Cards', '36 printable cards for ₹149'],
     cta: 'Get them',
   },
   images: {
@@ -266,7 +263,6 @@ export const mandalaCalendar2027 = {
   announce: {
     lead: 'New:',
     text: 'Mandala Calendar 2027, launch price ₹199 until 31 Dec',
-    short: ['Mandala Calendar 2027', '₹199 until 31 Dec'],
     cta: 'See it',
     until: '2027-01-01T00:00:00+05:30', // the bar stops when the launch price ends
   },
@@ -292,19 +288,6 @@ export const mandalaCalendar2027 = {
       alt: 'Mandala Calendar 2027 by PraShree Arts: an ink mandala on a cream cover',
     },
   },
-}
-
-/**
- * The site-wide announcement bar (above the navbar on every public page).
- * Rotates through the products listed in `productIds`, in that order, using
- * each product's `announce` copy. A product is skipped while it is disabled
- * or after its `announce.until`; the bar disappears when none is left or
- * `enabled` is false. One id = a static bar.
- */
-export const announcement = {
-  enabled: true,
-  productIds: ['mandala-affirmation-cards', 'abundance-wallpapers-2027'],
-  intervalMs: 5000, // desktop cross-fade; phones show one message per session
 }
 
 /** Every product, enabled or not, in display order. */
@@ -352,18 +335,6 @@ export function printedCopiesMailto(product) {
   const subject = `Printed copies — ${product.name}`
   const body = `Hello Monica,\n\nI'd like printed copies of the ${product.name}.\n\nTheme:\nNumber of copies:\nDelivery city / PIN code:\n\nThank you.`
   return `mailto:${SHOP_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-}
-
-/**
- * The products the bar should announce at `now`, in config order. Disabled
- * products, a switched-off bar and an expired `until` are left out.
- */
-export function activeAnnouncements(now = new Date(), cfg = announcement, list = products) {
-  if (!cfg.enabled) return []
-  const t = new Date(now).getTime()
-  return (cfg.productIds ?? [])
-    .map((id) => getProduct(id, list))
-    .filter((p) => p?.announce && !(p.announce.until && t >= new Date(p.announce.until).getTime()))
 }
 
 /** Enabled products that carry a workshop-page promo card, in display order. */

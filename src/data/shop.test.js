@@ -3,7 +3,7 @@ import {
   TOPMATE_WALLPAPERS_URL, TOPMATE_CALENDAR_URL, TOPMATE_CARDS_URL, products,
   abundanceWallpapers2027 as wp, mandalaCalendar2027 as cal, mandalaAffirmationCards as cards,
   enabledProducts, getProduct, isLaunchPrice, priceAt, printedCopiesMailto, pairedProducts,
-  activeAnnouncements, workshopPromos,
+  workshopPromos,
 } from './shop'
 
 describe('product config', () => {
@@ -158,28 +158,7 @@ describe('SEO copy', () => {
   })
 })
 
-describe('announcement bar + workshop promos', () => {
-  it('rotates the cards then the wallpapers, with the brief copy', () => {
-    expect(activeAnnouncements('2026-12-01T10:00:00+05:30').map((p) => p.id))
-      .toEqual(['mandala-affirmation-cards', 'abundance-wallpapers-2027'])
-    const line = (p) => `${p.announce.lead} ${p.announce.text} → ${p.announce.cta}`
-    expect(line(cards)).toBe('✨ New: Mandala Affirmation Cards, 36 printable cards for ₹149 → Get them')
-    expect(line(wp)).toBe('📱 Abundance Wallpapers 2027, 120 mandala wallpapers for ₹99 → Get them')
-  })
-
-  it('skips disabled products and is empty when the bar is off', () => {
-    expect(activeAnnouncements(new Date(), { enabled: false, productIds: [wp.id] })).toEqual([])
-    expect(activeAnnouncements(new Date(), { enabled: true, productIds: [cal.id, wp.id] }).map((p) => p.id)).toEqual([wp.id])
-    expect(activeAnnouncements(new Date(), { enabled: true })).toEqual([])
-  })
-
-  it('a re-enabled calendar message drops out when its launch price ends', () => {
-    const list = [wp, { ...cal, enabled: true }]
-    const cfg = { enabled: true, productIds: [cal.id, wp.id] }
-    expect(activeAnnouncements('2026-12-31T23:59:00+05:30', cfg, list).map((p) => p.id)).toEqual([cal.id, wp.id])
-    expect(activeAnnouncements('2027-01-01T00:00:00+05:30', cfg, list).map((p) => p.id)).toEqual([wp.id])
-  })
-
+describe('workshop promos', () => {
   it('workshop pages promote only enabled products', () => {
     expect(workshopPromos().map((p) => p.id)).toEqual(['abundance-wallpapers-2027', 'mandala-affirmation-cards'])
     expect(workshopPromos([wp, { ...cal, enabled: true }]).map((p) => p.id))
