@@ -9,9 +9,10 @@ const ids = (list) => list.map((m) => m.id)
 const line = (m) => [m.lead, m.text, m.cta && `→ ${m.cta}`].filter(Boolean).join(' ')
 
 describe('header ticker', () => {
-  it('today: the journal, both December events, the cards and wallpapers, then online sessions', () => {
+  it('today: the journal, the planner, both December events, the cards and wallpapers, then online sessions', () => {
     expect(ids(activeAnnouncements('2026-12-01T10:00:00+05:30'))).toEqual([
       '21-day-money-manifestation-journal',
+      '2027-abundance-planner',
       'sound-healing-2026-12-11',
       'mandala-workshop-2026-12-12',
       'mandala-affirmation-cards',
@@ -21,7 +22,9 @@ describe('header ticker', () => {
   })
 
   it('carries the agreed copy and links', () => {
-    const [journal, sound, mandala, cards, wallpapers, online] = activeAnnouncements('2026-12-01T10:00:00+05:30')
+    const [journal, planner, sound, mandala, cards, wallpapers, online] = activeAnnouncements('2026-12-01T10:00:00+05:30')
+    expect(line(planner)).toBe('🗓️ New: 2027 Abundance Planner, budgets, weekly plans & mandala energies for ₹499 → Plan your year')
+    expect(planner.to).toBe('/shop/2027-abundance-planner')
     expect(line(journal)).toBe('📖 New: 21-Day Money Manifestation Journal, start your abundance journey for ₹299 → Begin')
     expect(journal.to).toBe('/shop/21-day-money-manifestation-journal')
     expect(line(sound)).toBe('Fri 11 Dec: Sound Healing Session → Book on BookMyShow')
@@ -45,7 +48,7 @@ describe('header ticker', () => {
     expect(ids(activeAnnouncements('2026-12-12T00:00:00+05:30'))).not.toContain('sound-healing-2026-12-11')
     expect(ids(activeAnnouncements('2026-12-12T23:59:00+05:30'))).toContain('mandala-workshop-2026-12-12')
     expect(ids(activeAnnouncements('2026-12-13T00:00:00+05:30'))).toEqual([
-      '21-day-money-manifestation-journal', 'mandala-affirmation-cards', 'abundance-wallpapers-2027', 'online-sessions-coming-soon',
+      '21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards', 'abundance-wallpapers-2027', 'online-sessions-coming-soon',
     ])
   })
 

@@ -27,6 +27,7 @@ export const announcement = {
   speed: 60, // pixels per second
   items: [
     { productId: '21-day-money-manifestation-journal' },
+    { productId: '2027-abundance-planner' },
     {
       id: 'sound-healing-2026-12-11',
       lead: 'Fri 11 Dec:',

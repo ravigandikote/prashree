@@ -14,11 +14,28 @@ export const TOPMATE_WALLPAPERS_URL = 'https://topmate.io/prashreearts/2434686'
 export const TOPMATE_CALENDAR_URL = 'https://topmate.io/prashreearts/2434025'
 export const TOPMATE_CARDS_URL = 'https://topmate.io/prashreearts/2435983'
 export const TOPMATE_JOURNAL_URL = 'https://topmate.io/prashreearts/2437276'
+export const TOPMATE_PLANNER_URL = 'https://topmate.io/prashreearts/2437348'
 
 export const SHOP_CONTACT_EMAIL = 'monica@prashreearts.com'
 
 /** Every Topmate link: new tab, no opener. Spread onto <a>. */
 export const externalLinkProps = { target: '_blank', rel: 'noopener noreferrer' }
+
+/** The twelve monthly energies of 2027 — shared by the wallpapers and the planner. */
+export const MONTHLY_ENERGIES_2027 = [
+    { month: 'Jan', energy: 'New Beginnings' },
+    { month: 'Feb', energy: 'Patience' },
+    { month: 'Mar', energy: 'Growth' },
+    { month: 'Apr', energy: 'Gratitude' },
+    { month: 'May', energy: 'Direction' },
+    { month: 'Jun', energy: 'Discipline' },
+    { month: 'Jul', energy: 'Flow' },
+    { month: 'Aug', energy: 'Grace' },
+    { month: 'Sep', energy: 'Optimism' },
+    { month: 'Oct', energy: 'Victory' },
+    { month: 'Nov', energy: 'Light' },
+    { month: 'Dec', energy: 'Fulfilment' },
+]
 
 const COLOUR_THEMES = [
   'Classic Cream & Gold',
@@ -99,7 +116,7 @@ export const moneyJournal = {
       a: "No. It's a tool for reflection and habit-building. For financial decisions, please speak to a qualified professional.",
     },
   ],
-  pairsWith: ['mandala-affirmation-cards', 'abundance-wallpapers-2027'],
+  pairsWith: ['2027-abundance-planner', 'mandala-affirmation-cards', 'abundance-wallpapers-2027'],
   pairsTitle: 'Complete your abundance ritual',
   workshopLink: {
     text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
@@ -140,11 +157,108 @@ export const moneyJournal = {
   },
 }
 
+/* ── 2027 Abundance Planner ── */
+export const abundancePlanner = {
+  id: '2027-abundance-planner',
+  enabled: true,
+  sortOrder: 2, // right after the journal
+  layout: 'planner',
+  name: '2027 Abundance Planner',
+  brand: 'PraShree Arts',
+  tagline: 'Plan your most abundant year yet ✨',
+  description:
+    'A complete 2027 planner with monthly budgets, weekly plans and a hand-drawn mandala energy for every month.',
+  // regular price, struck through while `salePrice` is set (same as on Topmate)
+  price: 599,
+  salePrice: 499,
+  buyUrl: TOPMATE_PLANNER_URL,
+  // feature blocks: `accent` is used only as a thin rule + dot; text stays ink
+  features: [
+    { name: 'Plan', about: '2027 at a glance, vision & goals, 12 monthly calendars and 53 weekly pages', accent: '#b58c3d' },
+    { name: 'Save & grow', about: 'Monthly budgets (planned vs actual), a yearly money overview and a savings & investment log', accent: '#b58c3d' },
+    { name: 'Reflect', about: 'Monthly reviews, habit and gratitude trackers, and a year in review', accent: '#b58c3d' },
+  ],
+  energies: MONTHLY_ENERGIES_2027,
+  includes: [
+    '110-page A4 PDF',
+    'Tap-to-jump month tabs and week links for GoodNotes / Notability, or print at home',
+    'Instant download after purchase',
+  ],
+  caption: '110 pages · tap-to-jump tabs · print or GoodNotes',
+  checkoutNote: 'Secure checkout & instant download via Topmate (UPI, cards)',
+  disclaimer: 'A planning tool, not financial advice.',
+  ctaLabel: 'Get My 2027 Planner – ₹499',
+  seo: {
+    // SEO.jsx appends " | PraShree Arts"
+    title: '2027 Abundance Planner – Printable & GoodNotes Budget Planner',
+    description:
+      'A 2027 planner with monthly budgets, 53 weekly pages and a hand-drawn mandala energy for every month. 110-page A4 PDF for GoodNotes or print. ₹499.',
+    keywords: ['2027 planner', 'abundance planner', 'budget planner India', 'GoodNotes planner 2027', 'printable planner 2027', 'mandala planner'],
+  },
+  faq: [
+    {
+      q: 'Can I use it on my iPad or tablet?',
+      a: 'Yes. Open it in GoodNotes, Notability or any PDF app; the month tabs and week links take you straight to any page.',
+    },
+    {
+      q: 'Can I print it?',
+      a: 'Yes. Print on A4 paper at Actual size (100%). You can print only the months you need.',
+    },
+    {
+      q: 'Which day do the weeks start on?',
+      a: 'Monday. Sundays are highlighted.',
+    },
+    {
+      q: 'Is this financial advice?',
+      a: "No. It's a planning tool. For financial decisions, please speak to a qualified professional.",
+    },
+  ],
+  pairsWith: ['21-day-money-manifestation-journal', 'mandala-affirmation-cards', 'abundance-wallpapers-2027'],
+  pairsTitle: 'Complete your abundance ritual',
+  workshopLink: {
+    text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
+    to: '/workshops',
+  },
+  promo: {
+    title: 'Plan your year: 2027 Abundance Planner',
+    body: 'Monthly budgets, weekly plans and a hand-drawn mandala energy for every month.',
+    cta: 'View the planner',
+  },
+  announce: {
+    lead: '🗓️ New:',
+    text: '2027 Abundance Planner, budgets, weekly plans & mandala energies for ₹499',
+    cta: 'Plan your year',
+  },
+  images: {
+    hero: {
+      src: '/images/abundance-planner/Planner_Topmate_cover_1.png',
+      width: 1280, height: 780,
+      alt: 'The 2027 Abundance Planner: a cover with a black-and-white hand-drawn mandala, resting on a monthly calendar page',
+    },
+    inside: {
+      src: '/images/abundance-planner/Planner_Topmate_cover_2.png',
+      width: 1280, height: 780,
+      alt: 'Inside the planner: the January "New Beginnings" opener, a monthly calendar, a monthly budget, a weekly page and 2027 at a glance',
+    },
+    thumbnail: {
+      src: '/images/abundance-planner/Planner_Topmate_thumbnail.png',
+      width: 600, height: 600,
+      alt: '2027 Abundance Planner by PraShree Arts',
+    },
+  },
+  // QR to the Topmate page, for print/offline use (not shown on the site yet; file still to come)
+  qr: {
+    src: '/images/abundance-planner/QR_2027_Abundance_Planner.png',
+    width: 820, height: 820,
+    alt: 'QR code linking to the 2027 Abundance Planner on Topmate',
+  },
+}
+
 /* ── Abundance Wallpapers 2027 ── */
 export const abundanceWallpapers2027 = {
   id: 'abundance-wallpapers-2027',
   enabled: true,
-  sortOrder: 2,
+  sortOrder: 3,
   layout: 'wallpapers',
   name: 'Abundance Wallpapers 2027',
   brand: 'PraShree Arts',
@@ -161,20 +275,7 @@ export const abundanceWallpapers2027 = {
     'Instant download after purchase',
   ],
   themes: COLOUR_THEMES,
-  energies: [
-    { month: 'Jan', energy: 'New Beginnings' },
-    { month: 'Feb', energy: 'Patience' },
-    { month: 'Mar', energy: 'Growth' },
-    { month: 'Apr', energy: 'Gratitude' },
-    { month: 'May', energy: 'Direction' },
-    { month: 'Jun', energy: 'Discipline' },
-    { month: 'Jul', energy: 'Flow' },
-    { month: 'Aug', energy: 'Grace' },
-    { month: 'Sep', energy: 'Optimism' },
-    { month: 'Oct', energy: 'Victory' },
-    { month: 'Nov', energy: 'Light' },
-    { month: 'Dec', energy: 'Fulfilment' },
-  ],
+  energies: MONTHLY_ENERGIES_2027,
   checkoutNote: 'Secure checkout & instant download via Topmate (UPI, cards)',
   ctaLabel: 'Download Now – ₹99',
   seo: {
@@ -214,7 +315,7 @@ export const abundanceWallpapers2027 = {
   // Instagram reel — not posted yet; the page shows the reel link once this is set
   reelUrl: null,
   // "Pairs beautifully with" row (disabled products are skipped)
-  pairsWith: ['21-day-money-manifestation-journal', 'mandala-affirmation-cards'],
+  pairsWith: ['21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards'],
   images: {
     hero: {
       src: '/images/wallpapers-2027/Wallpapers_Topmate_cover_1.png',
@@ -244,7 +345,7 @@ export const abundanceWallpapers2027 = {
 export const mandalaAffirmationCards = {
   id: 'mandala-affirmation-cards',
   enabled: true,
-  sortOrder: 3,
+  sortOrder: 4,
   layout: 'cards',
   name: 'Mandala Affirmation Cards',
   brand: 'PraShree Arts',
@@ -292,7 +393,7 @@ export const mandalaAffirmationCards = {
       a: "They're for your personal use only. Please don't resell or share the files.",
     },
   ],
-  pairsWith: ['21-day-money-manifestation-journal', 'abundance-wallpapers-2027'],
+  pairsWith: ['21-day-money-manifestation-journal', '2027-abundance-planner', 'abundance-wallpapers-2027'],
   workshopLink: {
     text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
     to: '/workshops',
@@ -336,7 +437,7 @@ export const mandalaAffirmationCards = {
 export const mandalaCalendar2027 = {
   id: 'mandala-calendar-2027',
   enabled: false, // ← flip to true to bring the calendar back everywhere
-  sortOrder: 4,
+  sortOrder: 5,
   layout: 'calendar',
   name: 'Mandala Calendar 2027',
   brand: 'PraShree Arts',
@@ -404,7 +505,7 @@ export const mandalaCalendar2027 = {
 }
 
 /** Every product, enabled or not, in display order. */
-export const products = [moneyJournal, abundanceWallpapers2027, mandalaAffirmationCards, mandalaCalendar2027]
+export const products = [moneyJournal, abundancePlanner, abundanceWallpapers2027, mandalaAffirmationCards, mandalaCalendar2027]
   .sort((a, b) => a.sortOrder - b.sortOrder)
 
 /** Products that may be shown or sold right now. */
@@ -450,7 +551,23 @@ export function printedCopiesMailto(product) {
   return `mailto:${SHOP_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
-/** Enabled products that carry a workshop-page promo card, in display order (at most `max`). */
-export function workshopPromos(list = products, max = 3) {
-  return enabledProducts(list).filter((p) => p.promo).slice(0, max)
+/**
+ * Which products get a small card on the workshop pages (/learn, /workshops),
+ * in this order. Chosen separately from the shop order. A product is skipped
+ * while it is disabled or has no `promo`; at most three are shown.
+ */
+export const workshopPromoIds = [
+  '21-day-money-manifestation-journal',
+  '2027-abundance-planner',
+  'mandala-affirmation-cards',
+]
+
+/**
+ * The workshop-page promo cards: the products in `ids` (in that order), or —
+ * with `ids` null — every product in shop order; enabled, with a `promo`,
+ * at most `max`.
+ */
+export function workshopPromos(list = products, max = 3, ids = workshopPromoIds) {
+  const pool = ids ? ids.map((id) => getProduct(id, list)) : enabledProducts(list)
+  return pool.filter((p) => p?.promo).slice(0, max)
 }
