@@ -22,6 +22,7 @@ const BlogPost = lazy(() => import('./pages/BlogPost'))
 const SacredGeometry = lazy(() => import('./pages/SacredGeometry'))
 const WorkshopEvents = lazy(() => import('./pages/WorkshopEvents'))
 const Events = lazy(() => import('./pages/Events'))
+const Websites = lazy(() => import('./pages/Websites'))
 const Studio = lazy(() => import('./pages/Studio'))
 const FAQ = lazy(() => import('./pages/FAQ'))
 const Placement = lazy(() => import('./pages/Placement'))
@@ -88,6 +89,7 @@ export default function App() {
 
                   <Route path="/workshops" element={<WorkshopEvents />} />
                   <Route path="/events" element={<Events />} />
+                  <Route path="/websites" element={<Websites />} />
                   {/* Connections is parked for now (page kept in src/pages) */}
                   <Route path="/connections" element={<Navigate to="/about" replace />} />
 
