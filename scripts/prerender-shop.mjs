@@ -90,6 +90,10 @@ for (const p of listed) {
 <p>${inr(priceAt(p).price)}${priceAt(p).compareAt ? ` (regular ${inr(priceAt(p).compareAt)})` : ''} — <a href="${esc(p.buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.ctaLabel || 'Buy now')}</a></p>
 <h2>What's included</h2>
 <ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+${p.disclaimer ? `<p>${esc(p.disclaimer)}</p>` : ''}
+${p.weeks ? `<h2>Your 21-day journey</h2><ul>${p.weeks.map((x) => `<li>${esc(x.label)} · ${esc(x.name)}: ${esc(x.about)}</li>`).join('')}</ul>` : ''}
+${p.daily ? `<h2>Every day, in 10–15 minutes</h2><ul>${p.daily.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+${p.alsoInside ? `<h2>Also inside</h2><ul>${p.alsoInside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 ${p.suits ? `<h2>Three suits</h2><ul>${p.suits.map((x) => `<li>${esc(x.name)}: ${esc(x.about)}</li>`).join('')}</ul>` : ''}
 ${p.energies ? `<h2>12 energies</h2><ul>${p.energies.map((e) => `<li>${esc(e.month)} · ${esc(e.energy)}</li>`).join('')}</ul>` : ''}
 ${p.faq ? `<h2>Good to know</h2>${p.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}` : ''}

@@ -2,34 +2,13 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import ShopImage from '../ShopImage'
-import { BuyButton, Eyebrow, Faq, PairsWith, Price, WorkshopLine } from './ShopParts'
+import { BuyButton, Eyebrow, Faq, FeatureBlocks, PairsWith, Price, WorkshopLine } from './ShopParts'
 
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.3, ease: 'easeOut' },
-}
-
-/**
- * One suit. The suit's accent colour appears only as the top rule and the
- * small swatch; the text stays ink, so the block reads as part of the
- * monochrome site and the colour never carries meaning on its own.
- */
-function SuitBlock({ suit }) {
-  return (
-    <li className="bg-white border border-mist border-t-0 flex flex-col">
-      <span aria-hidden="true" className="block h-1" style={{ backgroundColor: suit.accent }} />
-      <div className="p-5 sm:p-6">
-        <p className="m-0 flex items-center gap-2.5 text-small uppercase tracking-label text-graphite">
-          <span aria-hidden="true" className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: suit.accent }} />
-          Suit
-        </p>
-        <h3 className="mt-2 mb-0 font-display text-h2 text-ink">{suit.name}</h3>
-        <p className="mt-1 mb-0 text-body text-graphite">{suit.about}</p>
-      </div>
-    </li>
-  )
 }
 
 /** /shop/mandala-affirmation-cards */
@@ -71,9 +50,7 @@ export default function CardsProduct({ product }) {
             <Eyebrow>Twelve cards in each</Eyebrow>
             <h2 id="suits-title" className="font-display text-display-sm md:text-display text-ink m-0">Three suits</h2>
           </motion.div>
-          <ul className="mt-10 list-none p-0 m-0 grid gap-4 sm:gap-6 md:grid-cols-3">
-            {product.suits.map((suit) => <SuitBlock key={suit.name} suit={suit} />)}
-          </ul>
+          <FeatureBlocks items={product.suits} label="Suit" />
         </div>
       </section>
 

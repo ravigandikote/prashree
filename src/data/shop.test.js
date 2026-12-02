@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
-  TOPMATE_WALLPAPERS_URL, TOPMATE_CALENDAR_URL, TOPMATE_CARDS_URL, products,
-  abundanceWallpapers2027 as wp, mandalaCalendar2027 as cal, mandalaAffirmationCards as cards,
+  TOPMATE_WALLPAPERS_URL, TOPMATE_CALENDAR_URL, TOPMATE_CARDS_URL, TOPMATE_JOURNAL_URL, products,
+  abundanceWallpapers2027 as wp, mandalaCalendar2027 as cal, mandalaAffirmationCards as cards, moneyJournal as journal,
   enabledProducts, getProduct, isLaunchPrice, priceAt, printedCopiesMailto, pairedProducts,
   workshopPromos,
 } from './shop'
@@ -47,7 +47,7 @@ describe('enabled flag', () => {
   })
 
   it('enabledProducts and getProduct ignore disabled products', () => {
-    expect(enabledProducts().map((p) => p.id)).toEqual(['abundance-wallpapers-2027', 'mandala-affirmation-cards'])
+    expect(enabledProducts().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', 'abundance-wallpapers-2027', 'mandala-affirmation-cards'])
     expect(getProduct('abundance-wallpapers-2027')).toBe(wp)
     expect(getProduct('mandala-calendar-2027')).toBeNull()
     expect(getProduct('nope')).toBeNull()
@@ -103,8 +103,8 @@ describe('Mandala Affirmation Cards', () => {
   })
 
   it('cross-sells both ways, and never to a disabled product', () => {
-    expect(pairedProducts(cards).map((p) => p.id)).toEqual([wp.id])
-    expect(pairedProducts(wp).map((p) => p.id)).toEqual([cards.id])
+    expect(pairedProducts(cards).map((p) => p.id)).toEqual([journal.id, wp.id])
+    expect(pairedProducts(wp).map((p) => p.id)).toEqual([journal.id, cards.id])
     expect(pairedProducts({ pairsWith: [cal.id, wp.id] }).map((p) => p.id)).toEqual([wp.id])
     expect(pairedProducts({})).toEqual([])
   })
@@ -112,6 +112,43 @@ describe('Mandala Affirmation Cards', () => {
   it('SEO title matches the brief once SEO.jsx adds the suffix', () => {
     expect(`${cards.seo.title} | PraShree Arts`).toBe('Mandala Affirmation Cards – 36 Printable Cards | PraShree Arts')
     expect(cards.images.hero.src).toBe('/images/affirmation-cards/Cards_Topmate_cover_1.png')
+  })
+})
+
+describe('21-Day Money Manifestation Journal', () => {
+  it('is the flagship: first in the shop and on the workshop cards', () => {
+    expect(products[0]).toBe(journal)
+    expect(journal.enabled).toBe(true)
+    expect(journal.buyUrl).toBe(TOPMATE_JOURNAL_URL)
+    expect(TOPMATE_JOURNAL_URL).toBe('https://topmate.io/prashreearts/2437276')
+  })
+
+  it('shows ₹299 with ₹359 struck through', () => {
+    expect(priceAt(journal)).toEqual({ price: 299, compareAt: 359, isLaunch: false })
+    expect(journal.ctaLabel).toBe('Start My 21 Days – ₹299')
+  })
+
+  it('carries the brief copy: weeks, daily, also inside, disclaimer, FAQ', () => {
+    expect(journal.tagline).toBe('Change how you feel about money, one day at a time ✨')
+    expect(journal.weeks.map((w) => `${w.label} · ${w.name}`)).toEqual(['Week 1 · Awareness', 'Week 2 · Alignment', 'Week 3 · Expansion'])
+    expect(journal.weeks.every((w) => w.accent === '#b58c3d')).toBe(true)
+    expect(journal.daily).toHaveLength(5)
+    expect(journal.alsoInside).toHaveLength(7)
+    expect(journal.disclaimer).toBe('A tool for reflection and habit-building, not financial advice.')
+    expect(journal.faq.map((f) => f.q)).toEqual([
+      'Can I use it on my iPad or tablet?', 'How do I print it?', 'What if I miss a day?', 'Is this financial advice?',
+    ])
+    expect(journal.faq[3].a).toMatch(/reflection and habit-building/)
+  })
+
+  it('cross-sells the cards and wallpapers under its own heading', () => {
+    expect(pairedProducts(journal).map((p) => p.id)).toEqual([cards.id, wp.id])
+    expect(journal.pairsTitle).toBe('Complete your abundance ritual')
+  })
+
+  it('SEO title matches the brief once SEO.jsx adds the suffix', () => {
+    expect(`${journal.seo.title} | PraShree Arts`).toBe('21-Day Money Manifestation Journal – Printable & GoodNotes | PraShree Arts')
+    expect(journal.images.hero.src).toBe('/images/money-journal/Journal_Topmate_cover_1.png')
   })
 })
 
@@ -160,7 +197,9 @@ describe('SEO copy', () => {
 
 describe('workshop promos', () => {
   it('workshop pages promote only enabled products', () => {
-    expect(workshopPromos().map((p) => p.id)).toEqual(['abundance-wallpapers-2027', 'mandala-affirmation-cards'])
+    expect(workshopPromos().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', 'abundance-wallpapers-2027', 'mandala-affirmation-cards'])
+    expect(workshopPromos(products, 2).map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', 'abundance-wallpapers-2027'])
+    expect(workshopPromos([...products].map((p) => ({ ...p, enabled: true })))).toHaveLength(3)
     expect(workshopPromos([wp, { ...cal, enabled: true }]).map((p) => p.id))
       .toEqual(['abundance-wallpapers-2027', 'mandala-calendar-2027'])
   })
