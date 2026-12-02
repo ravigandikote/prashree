@@ -21,6 +21,7 @@ const staticRoutes = [
   { path: '/learn', priority: '0.8' },
   { path: '/workshops', priority: '0.8' },
   { path: '/events', priority: '0.8' },
+  { path: '/websites', priority: '0.6' },
   { path: '/contact', priority: '0.7' },
   { path: '/studio', priority: '0.7' },
   { path: '/blog', priority: '0.6' },

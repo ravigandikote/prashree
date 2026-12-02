@@ -65,6 +65,7 @@ export default function Footer() {
                 { to: '/workshops', label: 'Upcoming Workshops' },
                 { to: '/shop', label: 'Shop' },
                 { to: '/events', label: 'PraShree Events' },
+                { to: '/websites', label: 'Websites for clients' },
                 { to: '/contact', label: 'Bespoke Orders' },
               ].map((link) => (
                 <li key={link.to}>
@@ -130,6 +131,15 @@ export default function Footer() {
             </p>
             <p className="text-white/40 text-small mt-1">
               Creative Director at NeeRav Arts Village
+            </p>
+            <p className="text-white/60 text-small mt-1">
+              We also design &amp; develop websites —{' '}
+              <Link
+                to="/websites"
+                className="text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
+              >
+                see our work for Eco Cottage
+              </Link>
             </p>
           </div>
           <nav className="flex items-center gap-5" aria-label="Legal">
