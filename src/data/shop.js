@@ -13,6 +13,7 @@
 export const TOPMATE_WALLPAPERS_URL = 'https://topmate.io/prashreearts/2434686'
 export const TOPMATE_CALENDAR_URL = 'https://topmate.io/prashreearts/2434025'
 export const TOPMATE_CARDS_URL = 'https://topmate.io/prashreearts/2435983'
+export const TOPMATE_JOURNAL_URL = 'https://topmate.io/prashreearts/2437276'
 
 export const SHOP_CONTACT_EMAIL = 'monica@prashreearts.com'
 
@@ -27,11 +28,123 @@ const COLOUR_THEMES = [
   'Blush & Maroon',
 ]
 
+/* ── 21-Day Money Manifestation Journal (flagship) ── */
+export const moneyJournal = {
+  id: '21-day-money-manifestation-journal',
+  enabled: true,
+  sortOrder: 1, // flagship: first in the shop, the workshop cards and the cross-sells
+  layout: 'journal',
+  name: '21-Day Money Manifestation Journal',
+  brand: 'PraShree Arts',
+  tagline: 'Change how you feel about money, one day at a time ✨',
+  description:
+    "A guided 21-day journey of affirmations, reflections and small money actions, with PraShree Arts' hand-drawn mandalas to keep you calm and focused.",
+  // regular price, struck through while `salePrice` is set (same as on Topmate)
+  price: 359,
+  salePrice: 299,
+  buyUrl: TOPMATE_JOURNAL_URL,
+  // feature blocks: `accent` is used only as a thin rule + dot; text stays ink
+  weeks: [
+    { label: 'Week 1', name: 'Awareness', about: 'Notice your money, habits and beliefs, without judgement', accent: '#b58c3d' },
+    { label: 'Week 2', name: 'Alignment', about: 'Build simple habits: spend with intention, save with joy', accent: '#b58c3d' },
+    { label: 'Week 3', name: 'Expansion', about: 'Learn, give, receive and step into your abundant future', accent: '#b58c3d' },
+  ],
+  daily: [
+    'Affirmation written three times',
+    'Reflection prompt',
+    'Three gratitudes',
+    'One small money action',
+    'Spent / saved / invested / received tracker',
+  ],
+  alsoInside: [
+    'My money story',
+    'My intentions',
+    '21-day habit tracker',
+    '21-day savings challenge',
+    '3 weekly reviews',
+    'Letter to my future self',
+    'Certificate of completion',
+  ],
+  includes: [
+    '37-page A4 PDF',
+    'Print it, or use it in GoodNotes / Notability with clickable links to every day',
+    'Instant download after purchase',
+  ],
+  caption: '37 pages · print or GoodNotes',
+  checkoutNote: 'Secure checkout & instant download via Topmate (UPI, cards)',
+  disclaimer: 'A tool for reflection and habit-building, not financial advice.',
+  ctaLabel: 'Start My 21 Days – ₹299',
+  seo: {
+    // SEO.jsx appends " | PraShree Arts"
+    title: '21-Day Money Manifestation Journal – Printable & GoodNotes',
+    description:
+      'A guided 21-day money journal: daily affirmations, reflections and small money actions, with hand-drawn mandalas. 37-page A4 PDF for print or GoodNotes. ₹299.',
+    keywords: ['money manifestation journal', '21 day manifestation journal', 'abundance journal', 'GoodNotes journal India', 'printable money journal', 'mandala journal'],
+  },
+  faq: [
+    {
+      q: 'Can I use it on my iPad or tablet?',
+      a: 'Yes. Open it in GoodNotes, Notability or any PDF app; the links to every day are clickable.',
+    },
+    {
+      q: 'How do I print it?',
+      a: 'Print on A4 paper at Actual size (100%).',
+    },
+    {
+      q: 'What if I miss a day?',
+      a: 'Simply continue where you left off. Be honest, not perfect.',
+    },
+    {
+      q: 'Is this financial advice?',
+      a: "No. It's a tool for reflection and habit-building. For financial decisions, please speak to a qualified professional.",
+    },
+  ],
+  pairsWith: ['mandala-affirmation-cards', 'abundance-wallpapers-2027'],
+  pairsTitle: 'Complete your abundance ritual',
+  workshopLink: {
+    text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
+    to: '/workshops',
+  },
+  promo: {
+    title: 'Begin your 21 days: Money Manifestation Journal',
+    body: 'Daily affirmations, reflections and small money actions, with hand-drawn mandalas.',
+    cta: 'View the journal',
+  },
+  announce: {
+    lead: '📖 New:',
+    text: '21-Day Money Manifestation Journal, start your abundance journey for ₹299',
+    cta: 'Begin',
+  },
+  images: {
+    hero: {
+      src: '/images/money-journal/Journal_Topmate_cover_1.png',
+      width: 1280, height: 780,
+      alt: 'The 21-Day Money Manifestation Journal: a cover with three black-and-white hand-drawn mandalas, resting on a Day 1 page',
+    },
+    inside: {
+      src: '/images/money-journal/Journal_Topmate_cover_2.png',
+      width: 1280, height: 780,
+      alt: 'Inside the journal: the Awareness week opener, a Day 1 page, the habit tracker, the savings challenge and the certificate of completion',
+    },
+    thumbnail: {
+      src: '/images/money-journal/Journal_Topmate_thumbnail.png',
+      width: 600, height: 600,
+      alt: '21-Day Money Manifestation Journal by PraShree Arts',
+    },
+  },
+  // QR to the Topmate page, for print/offline use (not shown on the site yet; file still to come)
+  qr: {
+    src: '/images/money-journal/QR_21-Day_Money_Manifestation_Journal.png',
+    width: 820, height: 820,
+    alt: 'QR code linking to the 21-Day Money Manifestation Journal on Topmate',
+  },
+}
+
 /* ── Abundance Wallpapers 2027 ── */
 export const abundanceWallpapers2027 = {
   id: 'abundance-wallpapers-2027',
   enabled: true,
-  sortOrder: 1,
+  sortOrder: 2,
   layout: 'wallpapers',
   name: 'Abundance Wallpapers 2027',
   brand: 'PraShree Arts',
@@ -101,7 +214,7 @@ export const abundanceWallpapers2027 = {
   // Instagram reel — not posted yet; the page shows the reel link once this is set
   reelUrl: null,
   // "Pairs beautifully with" row (disabled products are skipped)
-  pairsWith: ['mandala-affirmation-cards'],
+  pairsWith: ['21-day-money-manifestation-journal', 'mandala-affirmation-cards'],
   images: {
     hero: {
       src: '/images/wallpapers-2027/Wallpapers_Topmate_cover_1.png',
@@ -131,7 +244,7 @@ export const abundanceWallpapers2027 = {
 export const mandalaAffirmationCards = {
   id: 'mandala-affirmation-cards',
   enabled: true,
-  sortOrder: 2,
+  sortOrder: 3,
   layout: 'cards',
   name: 'Mandala Affirmation Cards',
   brand: 'PraShree Arts',
@@ -179,7 +292,7 @@ export const mandalaAffirmationCards = {
       a: "They're for your personal use only. Please don't resell or share the files.",
     },
   ],
-  pairsWith: ['abundance-wallpapers-2027'],
+  pairsWith: ['21-day-money-manifestation-journal', 'abundance-wallpapers-2027'],
   workshopLink: {
     text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
     to: '/workshops',
@@ -223,7 +336,7 @@ export const mandalaAffirmationCards = {
 export const mandalaCalendar2027 = {
   id: 'mandala-calendar-2027',
   enabled: false, // ← flip to true to bring the calendar back everywhere
-  sortOrder: 3,
+  sortOrder: 4,
   layout: 'calendar',
   name: 'Mandala Calendar 2027',
   brand: 'PraShree Arts',
@@ -291,7 +404,7 @@ export const mandalaCalendar2027 = {
 }
 
 /** Every product, enabled or not, in display order. */
-export const products = [abundanceWallpapers2027, mandalaAffirmationCards, mandalaCalendar2027]
+export const products = [moneyJournal, abundanceWallpapers2027, mandalaAffirmationCards, mandalaCalendar2027]
   .sort((a, b) => a.sortOrder - b.sortOrder)
 
 /** Products that may be shown or sold right now. */
@@ -337,7 +450,7 @@ export function printedCopiesMailto(product) {
   return `mailto:${SHOP_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
-/** Enabled products that carry a workshop-page promo card, in display order. */
-export function workshopPromos(list = products) {
-  return enabledProducts(list).filter((p) => p.promo)
+/** Enabled products that carry a workshop-page promo card, in display order (at most `max`). */
+export function workshopPromos(list = products, max = 3) {
+  return enabledProducts(list).filter((p) => p.promo).slice(0, max)
 }

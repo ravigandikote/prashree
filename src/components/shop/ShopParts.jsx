@@ -16,7 +16,7 @@ export function BuyButton({ product, placement, tone = 'dark', className = '' })
       href={product.buyUrl}
       {...externalLinkProps}
       onClick={() => trackEvent('shop_buy_click', { product: product.id, placement })}
-      className={`inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3 text-base font-medium uppercase tracking-label no-underline transition-colors duration-200 border ${
+      className={`inline-flex items-center justify-center gap-2 min-h-12 px-4 sm:px-8 py-3 text-base font-medium uppercase tracking-label no-underline transition-colors duration-200 border ${
         dark
           ? 'bg-ink text-white border-ink hover:bg-charcoal'
           : 'bg-white text-ink border-white hover:bg-paper'
@@ -81,7 +81,33 @@ export function Faq({ product }) {
   )
 }
 
-/** "Pairs beautifully with" row from `product.pairsWith` (enabled products only). */
+/**
+ * Three small feature blocks (card suits, journal weeks…): `{ label?, name,
+ * about, accent }`. The accent colour appears only as the top rule and the
+ * dot; the text stays ink, so the blocks read as part of the monochrome site
+ * and colour never carries meaning on its own.
+ */
+export function FeatureBlocks({ items, label = '' }) {
+  return (
+    <ul className="mt-10 list-none p-0 m-0 grid gap-4 sm:gap-6 md:grid-cols-3">
+      {items.map((item) => (
+        <li key={item.name} className="bg-white border border-mist border-t-0 flex flex-col">
+          <span aria-hidden="true" className="block h-1" style={{ backgroundColor: item.accent }} />
+          <div className="p-5 sm:p-6">
+            <p className="m-0 flex items-center gap-2.5 text-small uppercase tracking-label text-graphite">
+              <span aria-hidden="true" className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.accent }} />
+              {item.label ?? label}
+            </p>
+            <h3 className="mt-2 mb-0 font-display text-h2 text-ink">{item.name}</h3>
+            <p className="mt-1 mb-0 text-body text-graphite">{item.about}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Cross-sell row from `product.pairsWith` (enabled products only); heading `product.pairsTitle`. */
 export function PairsWith({ product }) {
   const items = pairedProducts(product)
   if (!items.length) return null
@@ -89,7 +115,7 @@ export function PairsWith({ product }) {
     <section className="bg-white border-t border-mist py-16 md:py-20" aria-labelledby="pairs-title">
       <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
         <Eyebrow>From the shop</Eyebrow>
-        <h2 id="pairs-title" className="font-display text-display-sm text-ink m-0">Pairs beautifully with</h2>
+        <h2 id="pairs-title" className="font-display text-display-sm text-ink m-0">{product.pairsTitle || 'Pairs beautifully with'}</h2>
         <ul className="mt-8 list-none p-0 m-0 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => {
             const { price, compareAt } = priceAt(p)

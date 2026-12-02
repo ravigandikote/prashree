@@ -3,9 +3,10 @@ import SEO, { SITE_URL } from '../components/SEO'
 import WallpapersProduct from '../components/shop/WallpapersProduct'
 import CalendarProduct from '../components/shop/CalendarProduct'
 import CardsProduct from '../components/shop/CardsProduct'
+import JournalProduct from '../components/shop/JournalProduct'
 import { getProduct, priceAt } from '../data/shop'
 
-const LAYOUTS = ['wallpapers', 'cards', 'calendar']
+const LAYOUTS = ['journal', 'wallpapers', 'cards', 'calendar']
 
 /** Product JSON-LD + breadcrumb, from the config entry. */
 function productJsonLd(p) {
@@ -58,6 +59,7 @@ export default function ShopProduct() {
         keywords={product.seo.keywords}
         jsonLd={productJsonLd(product)}
       />
+      {product.layout === 'journal' && <JournalProduct key={product.id} product={product} />}
       {product.layout === 'wallpapers' && <WallpapersProduct key={product.id} product={product} />}
       {product.layout === 'cards' && <CardsProduct key={product.id} product={product} />}
       {product.layout === 'calendar' && <CalendarProduct key={product.id} product={product} />}
