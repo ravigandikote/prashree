@@ -91,6 +91,7 @@ for (const p of listed) {
 <h2>What's included</h2>
 <ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
 ${p.disclaimer ? `<p>${esc(p.disclaimer)}</p>` : ''}
+${p.features ? `<h2>What's inside</h2><ul>${p.features.map((x) => `<li>${esc(x.name)}: ${esc(x.about)}</li>`).join('')}</ul>` : ''}
 ${p.weeks ? `<h2>Your 21-day journey</h2><ul>${p.weeks.map((x) => `<li>${esc(x.label)} · ${esc(x.name)}: ${esc(x.about)}</li>`).join('')}</ul>` : ''}
 ${p.daily ? `<h2>Every day, in 10–15 minutes</h2><ul>${p.daily.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 ${p.alsoInside ? `<h2>Also inside</h2><ul>${p.alsoInside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}

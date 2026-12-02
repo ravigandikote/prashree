@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, PlayCircle } from 'lucide-react'
 import ShopImage from '../ShopImage'
-import { BuyButton, Eyebrow, Faq, PairsWith, Price, WorkshopLine } from './ShopParts'
+import { BuyButton, EnergiesGrid, Eyebrow, Faq, PairsWith, Price, WorkshopLine } from './ShopParts'
 import { externalLinkProps } from '../../data/shop'
 
 const fadeUp = {
@@ -84,14 +84,7 @@ export default function WallpapersProduct({ product }) {
               Each month carries its own energy and affirmation, so your screen changes with the year.
             </p>
           </motion.div>
-          <ol className="mt-10 list-none p-0 m-0 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 border-t border-l border-mist">
-            {product.energies.map(({ month, energy }) => (
-              <li key={month} className="border-r border-b border-mist bg-white px-3 py-4 sm:px-4 sm:py-5 min-h-24 flex flex-col">
-                <span className="text-small uppercase tracking-label text-ash">{month}</span>
-                <span className="mt-1 font-display text-[1.25rem] sm:text-h3 leading-tight text-ink">{energy}</span>
-              </li>
-            ))}
-          </ol>
+          <EnergiesGrid energies={product.energies} />
         </div>
       </section>
 

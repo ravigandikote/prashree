@@ -2,31 +2,13 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import ShopImage from '../ShopImage'
-import { BuyButton, Eyebrow, Faq, FeatureBlocks, PairsWith, Price, WorkshopLine } from './ShopParts'
+import { BuyBlock, Eyebrow, Faq, FeatureBlocks, PairsWith, WorkshopLine } from './ShopParts'
 
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.3, ease: 'easeOut' },
-}
-
-/** Price, buy button, checkout note and disclaimer — used in the hero and the ink band. */
-function BuyBlock({ product, placement, light = false }) {
-  return (
-    <>
-      <div className={light ? 'mt-4' : 'mt-6'}>
-        <Price product={product} size={light ? 'sm' : 'lg'} tone={light ? 'light' : 'dark'} />
-      </div>
-      <div className="mt-6 flex flex-col sm:flex-row">
-        <BuyButton product={product} placement={placement} tone={light ? 'light' : 'dark'} />
-      </div>
-      <p className={`mt-3 mb-0 text-base ${light ? 'text-white/80' : 'text-graphite'}`}>{product.checkoutNote}</p>
-      {product.disclaimer && (
-        <p className={`mt-2 mb-0 text-base italic ${light ? 'text-white/70' : 'text-graphite'}`}>{product.disclaimer}</p>
-      )}
-    </>
-  )
 }
 
 /** /shop/21-day-money-manifestation-journal */

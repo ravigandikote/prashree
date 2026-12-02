@@ -16,7 +16,7 @@ export function BuyButton({ product, placement, tone = 'dark', className = '' })
       href={product.buyUrl}
       {...externalLinkProps}
       onClick={() => trackEvent('shop_buy_click', { product: product.id, placement })}
-      className={`inline-flex items-center justify-center gap-2 min-h-12 px-4 sm:px-8 py-3 text-base font-medium uppercase tracking-label no-underline transition-colors duration-200 border ${
+      className={`inline-flex items-center justify-center gap-2 min-h-12 px-4 sm:px-8 py-3 text-base font-medium uppercase tracking-[0.12em] sm:tracking-label no-underline transition-colors duration-200 border ${
         dark
           ? 'bg-ink text-white border-ink hover:bg-charcoal'
           : 'bg-white text-ink border-white hover:bg-paper'
@@ -94,11 +94,20 @@ export function FeatureBlocks({ items, label = '' }) {
         <li key={item.name} className="bg-white border border-mist border-t-0 flex flex-col">
           <span aria-hidden="true" className="block h-1" style={{ backgroundColor: item.accent }} />
           <div className="p-5 sm:p-6">
-            <p className="m-0 flex items-center gap-2.5 text-small uppercase tracking-label text-graphite">
-              <span aria-hidden="true" className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.accent }} />
-              {item.label ?? label}
-            </p>
-            <h3 className="mt-2 mb-0 font-display text-h2 text-ink">{item.name}</h3>
+            {(item.label ?? label) ? (
+              <>
+                <p className="m-0 flex items-center gap-2.5 text-small uppercase tracking-label text-graphite">
+                  <span aria-hidden="true" className="inline-block w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.accent }} />
+                  {item.label ?? label}
+                </p>
+                <h3 className="mt-2 mb-0 font-display text-h2 text-ink">{item.name}</h3>
+              </>
+            ) : (
+              <h3 className="m-0 flex items-center gap-3 font-display text-h2 text-ink">
+                <span aria-hidden="true" className="inline-block w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.accent }} />
+                {item.name}
+              </h3>
+            )}
             <p className="mt-1 mb-0 text-body text-graphite">{item.about}</p>
           </div>
         </li>
@@ -133,7 +142,7 @@ export function PairsWith({ product }) {
                 </Link>
                 <div className="min-w-0">
                   <h3 className="font-display text-[1.25rem] sm:text-h3 leading-snug text-ink m-0">
-                    <Link to={to} className="inline-block py-1 text-ink no-underline hover:underline underline-offset-4">{p.name}</Link>
+                    <Link to={to} className="inline-flex items-center min-h-11 py-1 text-ink no-underline hover:underline underline-offset-4">{p.name}</Link>
                   </h3>
                   <p className="m-0 mt-1 flex items-baseline gap-2">
                     <span className="font-display text-h3 text-ink">{formatPrice(price)}</span>
@@ -171,5 +180,37 @@ export function WorkshopLine({ product }) {
         </Link>
       </div>
     </section>
+  )
+}
+
+/** Price, buy button, checkout note and (optional) disclaimer — hero and ink price band. */
+export function BuyBlock({ product, placement, light = false }) {
+  return (
+    <>
+      <div className={light ? 'mt-4' : 'mt-6'}>
+        <Price product={product} size={light ? 'sm' : 'lg'} tone={light ? 'light' : 'dark'} />
+      </div>
+      <div className="mt-6 flex flex-col sm:flex-row">
+        <BuyButton product={product} placement={placement} tone={light ? 'light' : 'dark'} />
+      </div>
+      <p className={`mt-3 mb-0 text-base ${light ? 'text-white/80' : 'text-graphite'}`}>{product.checkoutNote}</p>
+      {product.disclaimer && (
+        <p className={`mt-2 mb-0 text-base italic ${light ? 'text-white/70' : 'text-graphite'}`}>{product.disclaimer}</p>
+      )}
+    </>
+  )
+}
+
+/** The twelve monthly energies: 3 across on phones, 4 on tablets, 6 on desktop. */
+export function EnergiesGrid({ energies }) {
+  return (
+    <ol className="mt-10 list-none p-0 m-0 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 border-t border-l border-mist">
+      {energies.map(({ month, energy }) => (
+        <li key={month} className="border-r border-b border-mist bg-white px-3 py-4 sm:px-4 sm:py-5 min-h-24 flex flex-col">
+          <span className="text-small uppercase tracking-label text-ash">{month}</span>
+          <span className="mt-1 font-display text-[1.25rem] sm:text-h3 leading-tight text-ink">{energy}</span>
+        </li>
+      ))}
+    </ol>
   )
 }

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
-  TOPMATE_WALLPAPERS_URL, TOPMATE_CALENDAR_URL, TOPMATE_CARDS_URL, TOPMATE_JOURNAL_URL, products,
-  abundanceWallpapers2027 as wp, mandalaCalendar2027 as cal, mandalaAffirmationCards as cards, moneyJournal as journal,
+  TOPMATE_WALLPAPERS_URL, TOPMATE_CALENDAR_URL, TOPMATE_CARDS_URL, TOPMATE_JOURNAL_URL, TOPMATE_PLANNER_URL, MONTHLY_ENERGIES_2027, products,
+  abundanceWallpapers2027 as wp, mandalaCalendar2027 as cal, mandalaAffirmationCards as cards, moneyJournal as journal, abundancePlanner as planner,
   enabledProducts, getProduct, isLaunchPrice, priceAt, printedCopiesMailto, pairedProducts,
   workshopPromos,
 } from './shop'
@@ -47,7 +47,7 @@ describe('enabled flag', () => {
   })
 
   it('enabledProducts and getProduct ignore disabled products', () => {
-    expect(enabledProducts().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', 'abundance-wallpapers-2027', 'mandala-affirmation-cards'])
+    expect(enabledProducts().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner', 'abundance-wallpapers-2027', 'mandala-affirmation-cards'])
     expect(getProduct('abundance-wallpapers-2027')).toBe(wp)
     expect(getProduct('mandala-calendar-2027')).toBeNull()
     expect(getProduct('nope')).toBeNull()
@@ -103,8 +103,8 @@ describe('Mandala Affirmation Cards', () => {
   })
 
   it('cross-sells both ways, and never to a disabled product', () => {
-    expect(pairedProducts(cards).map((p) => p.id)).toEqual([journal.id, wp.id])
-    expect(pairedProducts(wp).map((p) => p.id)).toEqual([journal.id, cards.id])
+    expect(pairedProducts(cards).map((p) => p.id)).toEqual([journal.id, planner.id, wp.id])
+    expect(pairedProducts(wp).map((p) => p.id)).toEqual([journal.id, planner.id, cards.id])
     expect(pairedProducts({ pairsWith: [cal.id, wp.id] }).map((p) => p.id)).toEqual([wp.id])
     expect(pairedProducts({})).toEqual([])
   })
@@ -142,13 +142,56 @@ describe('21-Day Money Manifestation Journal', () => {
   })
 
   it('cross-sells the cards and wallpapers under its own heading', () => {
-    expect(pairedProducts(journal).map((p) => p.id)).toEqual([cards.id, wp.id])
+    expect(pairedProducts(journal).map((p) => p.id)).toEqual([planner.id, cards.id, wp.id])
     expect(journal.pairsTitle).toBe('Complete your abundance ritual')
   })
 
   it('SEO title matches the brief once SEO.jsx adds the suffix', () => {
     expect(`${journal.seo.title} | PraShree Arts`).toBe('21-Day Money Manifestation Journal – Printable & GoodNotes | PraShree Arts')
     expect(journal.images.hero.src).toBe('/images/money-journal/Journal_Topmate_cover_1.png')
+  })
+})
+
+describe('2027 Abundance Planner', () => {
+  it('comes right after the journal', () => {
+    expect(products.slice(0, 2)).toEqual([journal, planner])
+    expect(planner.enabled).toBe(true)
+    expect(planner.buyUrl).toBe(TOPMATE_PLANNER_URL)
+    expect(TOPMATE_PLANNER_URL).toBe('https://topmate.io/prashreearts/2437348')
+  })
+
+  it('shows ₹499 with ₹599 struck through', () => {
+    expect(priceAt(planner)).toEqual({ price: 499, compareAt: 599, isLaunch: false })
+    expect(planner.ctaLabel).toBe('Get My 2027 Planner – ₹499')
+  })
+
+  it('carries the brief copy: features, energies, format, disclaimer, FAQ', () => {
+    expect(planner.tagline).toBe('Plan your most abundant year yet ✨')
+    expect(planner.features.map((f) => f.name)).toEqual(['Plan', 'Save & grow', 'Reflect'])
+    expect(planner.features.every((f) => f.accent === '#b58c3d')).toBe(true)
+    expect(planner.energies.map((e) => `${e.month} ${e.energy}`).join(' · ')).toBe(
+      'Jan New Beginnings · Feb Patience · Mar Growth · Apr Gratitude · May Direction · Jun Discipline · Jul Flow · Aug Grace · Sep Optimism · Oct Victory · Nov Light · Dec Fulfilment',
+    )
+    expect(planner.caption).toBe('110 pages · tap-to-jump tabs · print or GoodNotes')
+    expect(planner.disclaimer).toBe('A planning tool, not financial advice.')
+    expect(planner.faq.map((f) => f.q)).toEqual([
+      'Can I use it on my iPad or tablet?', 'Can I print it?', 'Which day do the weeks start on?', 'Is this financial advice?',
+    ])
+  })
+
+  it('shares one list of energies with the wallpapers', () => {
+    expect(planner.energies).toBe(MONTHLY_ENERGIES_2027)
+    expect(wp.energies).toBe(MONTHLY_ENERGIES_2027)
+  })
+
+  it('cross-sells the journal, cards and wallpapers under its own heading', () => {
+    expect(pairedProducts(planner).map((p) => p.id)).toEqual([journal.id, cards.id, wp.id])
+    expect(planner.pairsTitle).toBe('Complete your abundance ritual')
+  })
+
+  it('SEO title matches the brief once SEO.jsx adds the suffix', () => {
+    expect(`${planner.seo.title} | PraShree Arts`).toBe('2027 Abundance Planner – Printable & GoodNotes Budget Planner | PraShree Arts')
+    expect(planner.images.hero.src).toBe('/images/abundance-planner/Planner_Topmate_cover_1.png')
   })
 })
 
@@ -197,10 +240,14 @@ describe('SEO copy', () => {
 
 describe('workshop promos', () => {
   it('workshop pages promote only enabled products', () => {
-    expect(workshopPromos().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', 'abundance-wallpapers-2027', 'mandala-affirmation-cards'])
-    expect(workshopPromos(products, 2).map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', 'abundance-wallpapers-2027'])
-    expect(workshopPromos([...products].map((p) => ({ ...p, enabled: true })))).toHaveLength(3)
-    expect(workshopPromos([wp, { ...cal, enabled: true }]).map((p) => p.id))
+    expect(workshopPromos().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards'])
+    expect(workshopPromos(products, 2).map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner'])
+    // the chosen list never brings back a disabled product
+    expect(workshopPromos(products, 3, [cal.id, wp.id]).map((p) => p.id)).toEqual([wp.id])
+    // without a list: shop order, capped at three
+    expect(workshopPromos(products, 3, null).map((p) => p.id))
+      .toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner', 'abundance-wallpapers-2027'])
+    expect(workshopPromos([wp, { ...cal, enabled: true }], 3, null).map((p) => p.id))
       .toEqual(['abundance-wallpapers-2027', 'mandala-calendar-2027'])
   })
 })

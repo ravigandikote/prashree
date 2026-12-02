@@ -4,9 +4,10 @@ import WallpapersProduct from '../components/shop/WallpapersProduct'
 import CalendarProduct from '../components/shop/CalendarProduct'
 import CardsProduct from '../components/shop/CardsProduct'
 import JournalProduct from '../components/shop/JournalProduct'
+import PlannerProduct from '../components/shop/PlannerProduct'
 import { getProduct, priceAt } from '../data/shop'
 
-const LAYOUTS = ['journal', 'wallpapers', 'cards', 'calendar']
+const LAYOUTS = ['journal', 'planner', 'wallpapers', 'cards', 'calendar']
 
 /** Product JSON-LD + breadcrumb, from the config entry. */
 function productJsonLd(p) {
@@ -60,6 +61,7 @@ export default function ShopProduct() {
         jsonLd={productJsonLd(product)}
       />
       {product.layout === 'journal' && <JournalProduct key={product.id} product={product} />}
+      {product.layout === 'planner' && <PlannerProduct key={product.id} product={product} />}
       {product.layout === 'wallpapers' && <WallpapersProduct key={product.id} product={product} />}
       {product.layout === 'cards' && <CardsProduct key={product.id} product={product} />}
       {product.layout === 'calendar' && <CalendarProduct key={product.id} product={product} />}
