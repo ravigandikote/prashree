@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Mail, ArrowRight, ArrowLeft } from 'lucide-react'
 import ShopImage from '../ShopImage'
-import { BuyButton, Price } from './ShopParts'
+import { BuyButton, PairsWith, Price } from './ShopParts'
 import { formatPrice } from '../../lib/format'
 import { priceAt, printedCopiesMailto, SHOP_CONTACT_EMAIL } from '../../data/shop'
 
@@ -155,6 +155,8 @@ export default function CalendarProduct({ product }) {
           </div>
         </div>
       </section>
+
+      <PairsWith product={product} />
     </article>
   )
 }
