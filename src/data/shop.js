@@ -444,11 +444,8 @@ export const mandalaCalendar2027 = {
   tagline: 'Twelve hand-drawn ink mandalas to carry you through the year.',
   description:
     'Twelve hand-drawn ink mandalas, a theme and an abundance quote for every month, five colour themes, as an A4 print-ready PDF.',
-  price: 299, // regular price
-  launchPrice: 199,
-  // launch price runs to 31 Dec 2026 23:59 IST inclusive → ends at midnight IST
-  launchEndsAt: '2027-01-01T00:00:00+05:30',
-  launchEndsLabel: '31 December 2026, 23:59 IST',
+  price: 359, // original price, shown struck through
+  salePrice: 299, // what Topmate charges
   buyUrl: TOPMATE_CALENDAR_URL,
   pairsWith: ['21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards', 'abundance-wallpapers-2027'],
   ctaLabel: 'Buy now',
@@ -477,9 +474,8 @@ export const mandalaCalendar2027 = {
   },
   announce: {
     lead: 'New:',
-    text: 'Mandala Calendar 2027, launch price ₹199 until 31 Dec',
+    text: 'Mandala Calendar 2027, 12 hand-drawn ink mandalas for ₹299',
     cta: 'See it',
-    until: '2027-01-01T00:00:00+05:30', // the bar stops when the launch price ends
   },
   images: {
     hero: {
