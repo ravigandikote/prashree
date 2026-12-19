@@ -26,6 +26,10 @@
       "destination": "/shop/mandala-affirmation-cards.html"
     },
     {
+      "source": "/shop/mandala-calendar-2027",
+      "destination": "/shop/mandala-calendar-2027.html"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

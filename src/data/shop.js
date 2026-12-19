@@ -116,7 +116,7 @@ export const moneyJournal = {
       a: "No. It's a tool for reflection and habit-building. For financial decisions, please speak to a qualified professional.",
     },
   ],
-  pairsWith: ['2027-abundance-planner', 'mandala-affirmation-cards', 'abundance-wallpapers-2027'],
+  pairsWith: ['2027-abundance-planner', 'mandala-affirmation-cards', 'abundance-wallpapers-2027', 'mandala-calendar-2027'],
   pairsTitle: 'Complete your abundance ritual',
   workshopLink: {
     text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
@@ -213,7 +213,7 @@ export const abundancePlanner = {
       a: "No. It's a planning tool. For financial decisions, please speak to a qualified professional.",
     },
   ],
-  pairsWith: ['21-day-money-manifestation-journal', 'mandala-affirmation-cards', 'abundance-wallpapers-2027'],
+  pairsWith: ['21-day-money-manifestation-journal', 'mandala-affirmation-cards', 'abundance-wallpapers-2027', 'mandala-calendar-2027'],
   pairsTitle: 'Complete your abundance ritual',
   workshopLink: {
     text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
@@ -315,7 +315,7 @@ export const abundanceWallpapers2027 = {
   // Instagram reel — not posted yet; the page shows the reel link once this is set
   reelUrl: null,
   // "Pairs beautifully with" row (disabled products are skipped)
-  pairsWith: ['21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards'],
+  pairsWith: ['21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards', 'mandala-calendar-2027'],
   images: {
     hero: {
       src: '/images/wallpapers-2027/Wallpapers_Topmate_cover_1.png',
@@ -393,7 +393,7 @@ export const mandalaAffirmationCards = {
       a: "They're for your personal use only. Please don't resell or share the files.",
     },
   ],
-  pairsWith: ['21-day-money-manifestation-journal', '2027-abundance-planner', 'abundance-wallpapers-2027'],
+  pairsWith: ['21-day-money-manifestation-journal', '2027-abundance-planner', 'abundance-wallpapers-2027', 'mandala-calendar-2027'],
   workshopLink: {
     text: 'Love these mandalas? Learn to draw your own at our Mandala Art Therapeutic Workshops',
     to: '/workshops',
@@ -436,7 +436,7 @@ export const mandalaAffirmationCards = {
 /* ── Mandala Calendar 2027 — ON HOLD (artwork being replaced) ── */
 export const mandalaCalendar2027 = {
   id: 'mandala-calendar-2027',
-  enabled: false, // ← flip to true to bring the calendar back everywhere
+  enabled: true, // live again on Topmate (2026-12-19); false hides it everywhere
   sortOrder: 5,
   layout: 'calendar',
   name: 'Mandala Calendar 2027',
@@ -450,6 +450,7 @@ export const mandalaCalendar2027 = {
   launchEndsAt: '2027-01-01T00:00:00+05:30',
   launchEndsLabel: '31 December 2026, 23:59 IST',
   buyUrl: TOPMATE_CALENDAR_URL,
+  pairsWith: ['21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards', 'abundance-wallpapers-2027'],
   ctaLabel: 'Buy now',
   seo: {
     title: 'Mandala Calendar 2027 – Printable A4 Mandala Calendar',

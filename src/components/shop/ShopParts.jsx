@@ -125,7 +125,8 @@ export function PairsWith({ product }) {
       <div className="max-w-content mx-auto px-4 sm:px-6 lg:px-8">
         <Eyebrow>From the shop</Eyebrow>
         <h2 id="pairs-title" className="font-display text-display-sm text-ink m-0">{product.pairsTitle || 'Pairs beautifully with'}</h2>
-        <ul className="mt-8 list-none p-0 m-0 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* four → 2 × 2 on desktop, so no card is left alone on a row */}
+        <ul className={`mt-8 list-none p-0 m-0 grid gap-6 sm:grid-cols-2 ${items.length === 4 ? '' : 'lg:grid-cols-3'}`}>
           {items.map((p) => {
             const { price, compareAt } = priceAt(p)
             const to = `/shop/${p.id}`

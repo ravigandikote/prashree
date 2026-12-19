@@ -9,10 +9,11 @@ const ids = (list) => list.map((m) => m.id)
 const line = (m) => [m.lead, m.text, m.cta && `→ ${m.cta}`].filter(Boolean).join(' ')
 
 describe('header ticker', () => {
-  it('today: the journal, the planner, both December events, the cards and wallpapers, then online sessions', () => {
+  it('early December: the journal, the planner, the calendar, both December events, the cards and wallpapers, then online sessions', () => {
     expect(ids(activeAnnouncements('2026-12-01T10:00:00+05:30'))).toEqual([
       '21-day-money-manifestation-journal',
       '2027-abundance-planner',
+      'mandala-calendar-2027',
       'sound-healing-2026-12-11',
       'mandala-workshop-2026-12-12',
       'mandala-affirmation-cards',
@@ -22,7 +23,9 @@ describe('header ticker', () => {
   })
 
   it('carries the agreed copy and links', () => {
-    const [journal, planner, sound, mandala, cards, wallpapers, online] = activeAnnouncements('2026-12-01T10:00:00+05:30')
+    const [journal, planner, calendar, sound, mandala, cards, wallpapers, online] = activeAnnouncements('2026-12-01T10:00:00+05:30')
+    expect(line(calendar)).toBe('New: Mandala Calendar 2027, launch price ₹199 until 31 Dec → See it')
+    expect(calendar.to).toBe('/shop/mandala-calendar-2027')
     expect(line(planner)).toBe('🗓️ New: 2027 Abundance Planner, budgets, weekly plans & mandala energies for ₹499 → Plan your year')
     expect(planner.to).toBe('/shop/2027-abundance-planner')
     expect(line(journal)).toBe('📖 New: 21-Day Money Manifestation Journal, start your abundance journey for ₹299 → Begin')
@@ -48,14 +51,20 @@ describe('header ticker', () => {
     expect(ids(activeAnnouncements('2026-12-12T00:00:00+05:30'))).not.toContain('sound-healing-2026-12-11')
     expect(ids(activeAnnouncements('2026-12-12T23:59:00+05:30'))).toContain('mandala-workshop-2026-12-12')
     expect(ids(activeAnnouncements('2026-12-13T00:00:00+05:30'))).toEqual([
-      '21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards', 'abundance-wallpapers-2027', 'online-sessions-coming-soon',
+      '21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-calendar-2027', 'mandala-affirmation-cards', 'abundance-wallpapers-2027', 'online-sessions-coming-soon',
     ])
   })
 
-  it('never shows the calendar while it is on hold, and skips unknown products', () => {
+  it('skips disabled and unknown products', () => {
     const cfg = { enabled: true, items: [{ productId: cal.id }, { productId: 'nope' }, { productId: wp.id }] }
-    expect(ids(activeAnnouncements(new Date(), cfg))).toEqual([wp.id])
-    expect(ids(activeAnnouncements(new Date(), cfg, [wp, { ...cal, enabled: true }]))).toEqual([cal.id, wp.id])
+    const at = '2026-12-19T10:00:00+05:30'
+    expect(ids(activeAnnouncements(at, cfg))).toEqual([cal.id, wp.id])
+    expect(ids(activeAnnouncements(at, cfg, [wp, { ...cal, enabled: false }]))).toEqual([wp.id])
+  })
+
+  it('the calendar message runs through 31 Dec and stops when the launch price ends', () => {
+    expect(ids(activeAnnouncements('2026-12-31T23:59:00+05:30'))).toContain('mandala-calendar-2027')
+    expect(ids(activeAnnouncements('2027-01-01T00:00:00+05:30'))).not.toContain('mandala-calendar-2027')
   })
 
   it('is empty when switched off', () => {

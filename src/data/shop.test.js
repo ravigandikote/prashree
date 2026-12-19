@@ -40,21 +40,22 @@ describe('product config', () => {
 })
 
 describe('enabled flag', () => {
-  it('wallpapers and cards are on, the calendar is on hold', () => {
+  it('every product is on, the calendar included', () => {
     expect(wp.enabled).toBe(true)
     expect(cards.enabled).toBe(true)
-    expect(cal.enabled).toBe(false)
+    expect(cal.enabled).toBe(true)
   })
 
   it('enabledProducts and getProduct ignore disabled products', () => {
-    expect(enabledProducts().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner', 'abundance-wallpapers-2027', 'mandala-affirmation-cards'])
+    expect(enabledProducts().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner', 'abundance-wallpapers-2027', 'mandala-affirmation-cards', 'mandala-calendar-2027'])
     expect(getProduct('abundance-wallpapers-2027')).toBe(wp)
-    expect(getProduct('mandala-calendar-2027')).toBeNull()
+    expect(getProduct('mandala-calendar-2027')).toBe(cal)
+    expect(getProduct('mandala-calendar-2027', [{ ...cal, enabled: false }])).toBeNull()
     expect(getProduct('nope')).toBeNull()
   })
 
-  it('re-enabling the calendar brings it back in sort order', () => {
-    const list = [wp, { ...cal, enabled: true }]
+  it('the calendar takes its place in sort order', () => {
+    const list = [wp, cal]
     expect(enabledProducts(list).map((p) => p.id)).toEqual(['abundance-wallpapers-2027', 'mandala-calendar-2027'])
     expect(getProduct('mandala-calendar-2027', list)?.name).toBe('Mandala Calendar 2027')
   })
@@ -103,10 +104,17 @@ describe('Mandala Affirmation Cards', () => {
   })
 
   it('cross-sells both ways, and never to a disabled product', () => {
-    expect(pairedProducts(cards).map((p) => p.id)).toEqual([journal.id, planner.id, wp.id])
-    expect(pairedProducts(wp).map((p) => p.id)).toEqual([journal.id, planner.id, cards.id])
-    expect(pairedProducts({ pairsWith: [cal.id, wp.id] }).map((p) => p.id)).toEqual([wp.id])
+    expect(pairedProducts(cards).map((p) => p.id)).toEqual([journal.id, planner.id, wp.id, cal.id])
+    expect(pairedProducts(wp).map((p) => p.id)).toEqual([journal.id, planner.id, cards.id, cal.id])
+    expect(pairedProducts(cal).map((p) => p.id)).toEqual([journal.id, planner.id, cards.id, wp.id])
+    expect(pairedProducts({ pairsWith: [cal.id, wp.id] }, [wp, { ...cal, enabled: false }]).map((p) => p.id)).toEqual([wp.id])
     expect(pairedProducts({})).toEqual([])
+  })
+
+  it('every product page cross-sells all the others, never itself', () => {
+    for (const p of enabledProducts()) {
+      expect(new Set(pairedProducts(p).map((x) => x.id))).toEqual(new Set(enabledProducts().filter((x) => x !== p).map((x) => x.id)))
+    }
   })
 
   it('SEO title matches the brief once SEO.jsx adds the suffix', () => {
@@ -142,7 +150,7 @@ describe('21-Day Money Manifestation Journal', () => {
   })
 
   it('cross-sells the cards and wallpapers under its own heading', () => {
-    expect(pairedProducts(journal).map((p) => p.id)).toEqual([planner.id, cards.id, wp.id])
+    expect(pairedProducts(journal).map((p) => p.id)).toEqual([planner.id, cards.id, wp.id, cal.id])
     expect(journal.pairsTitle).toBe('Complete your abundance ritual')
   })
 
@@ -185,7 +193,7 @@ describe('2027 Abundance Planner', () => {
   })
 
   it('cross-sells the journal, cards and wallpapers under its own heading', () => {
-    expect(pairedProducts(planner).map((p) => p.id)).toEqual([journal.id, cards.id, wp.id])
+    expect(pairedProducts(planner).map((p) => p.id)).toEqual([journal.id, cards.id, wp.id, cal.id])
     expect(planner.pairsTitle).toBe('Complete your abundance ritual')
   })
 
@@ -195,7 +203,7 @@ describe('2027 Abundance Planner', () => {
   })
 })
 
-describe('Mandala Calendar 2027 pricing (kept for re-enabling)', () => {
+describe('Mandala Calendar 2027 pricing', () => {
   it('shows ₹199 with ₹299 struck through during launch', () => {
     expect(priceAt(cal, '2026-12-01T10:00:00+05:30')).toEqual({ price: 199, compareAt: 299, isLaunch: true })
   })
@@ -243,7 +251,8 @@ describe('workshop promos', () => {
     expect(workshopPromos().map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner', 'mandala-affirmation-cards'])
     expect(workshopPromos(products, 2).map((p) => p.id)).toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner'])
     // the chosen list never brings back a disabled product
-    expect(workshopPromos(products, 3, [cal.id, wp.id]).map((p) => p.id)).toEqual([wp.id])
+    expect(workshopPromos(products, 3, [cal.id, wp.id]).map((p) => p.id)).toEqual([cal.id, wp.id])
+    expect(workshopPromos([wp, { ...cal, enabled: false }], 3, [cal.id, wp.id]).map((p) => p.id)).toEqual([wp.id])
     // without a list: shop order, capped at three
     expect(workshopPromos(products, 3, null).map((p) => p.id))
       .toEqual(['21-day-money-manifestation-journal', '2027-abundance-planner', 'abundance-wallpapers-2027'])
