@@ -28,7 +28,7 @@ export const announcement = {
   items: [
     { productId: '21-day-money-manifestation-journal' },
     { productId: '2027-abundance-planner' },
-    { productId: 'mandala-calendar-2027' }, // drops off by itself when the launch price ends (1 Jan)
+    { productId: 'mandala-calendar-2027' },
     {
       id: 'sound-healing-2026-12-11',
       lead: 'Fri 11 Dec:',

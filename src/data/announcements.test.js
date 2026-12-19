@@ -24,7 +24,7 @@ describe('header ticker', () => {
 
   it('carries the agreed copy and links', () => {
     const [journal, planner, calendar, sound, mandala, cards, wallpapers, online] = activeAnnouncements('2026-12-01T10:00:00+05:30')
-    expect(line(calendar)).toBe('New: Mandala Calendar 2027, launch price ₹199 until 31 Dec → See it')
+    expect(line(calendar)).toBe('New: Mandala Calendar 2027, 12 hand-drawn ink mandalas for ₹299 → See it')
     expect(calendar.to).toBe('/shop/mandala-calendar-2027')
     expect(line(planner)).toBe('🗓️ New: 2027 Abundance Planner, budgets, weekly plans & mandala energies for ₹499 → Plan your year')
     expect(planner.to).toBe('/shop/2027-abundance-planner')
@@ -62,9 +62,8 @@ describe('header ticker', () => {
     expect(ids(activeAnnouncements(at, cfg, [wp, { ...cal, enabled: false }]))).toEqual([wp.id])
   })
 
-  it('the calendar message runs through 31 Dec and stops when the launch price ends', () => {
-    expect(ids(activeAnnouncements('2026-12-31T23:59:00+05:30'))).toContain('mandala-calendar-2027')
-    expect(ids(activeAnnouncements('2027-01-01T00:00:00+05:30'))).not.toContain('mandala-calendar-2027')
+  it('the calendar message has no end date', () => {
+    expect(ids(activeAnnouncements('2027-01-01T00:00:00+05:30'))).toContain('mandala-calendar-2027')
   })
 
   it('is empty when switched off', () => {

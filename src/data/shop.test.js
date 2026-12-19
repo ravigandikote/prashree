@@ -204,17 +204,17 @@ describe('2027 Abundance Planner', () => {
 })
 
 describe('Mandala Calendar 2027 pricing', () => {
-  it('shows ₹199 with ₹299 struck through during launch', () => {
-    expect(priceAt(cal, '2026-12-01T10:00:00+05:30')).toEqual({ price: 199, compareAt: 299, isLaunch: true })
+  it('shows ₹299 with ₹359 struck through, with no end date', () => {
+    expect(priceAt(cal, '2026-12-19T10:00:00+05:30')).toEqual({ price: 299, compareAt: 359, isLaunch: false })
+    expect(priceAt(cal, '2027-06-01T10:00:00+05:30')).toEqual({ price: 299, compareAt: 359, isLaunch: false })
+    expect(isLaunchPrice(cal)).toBe(false)
   })
 
-  it('launch price holds through 31 Dec 23:59:59 IST', () => {
-    expect(isLaunchPrice(cal, '2026-12-31T23:59:59+05:30')).toBe(true)
-    expect(isLaunchPrice(cal, '2026-12-31T18:29:59Z')).toBe(true)
-  })
-
-  it('switches to ₹299 at midnight IST on 1 Jan 2027', () => {
-    expect(priceAt(cal, '2027-01-01T00:00:00+05:30')).toEqual({ price: 299, compareAt: null, isLaunch: false })
+  it('a dated launch price (still supported for future products) holds to its end, then reverts', () => {
+    const launch = { price: 299, launchPrice: 199, launchEndsAt: '2027-01-01T00:00:00+05:30' }
+    expect(priceAt(launch, '2026-12-31T23:59:59+05:30')).toEqual({ price: 199, compareAt: 299, isLaunch: true })
+    expect(isLaunchPrice(launch, '2026-12-31T18:29:59Z')).toBe(true)
+    expect(priceAt(launch, '2027-01-01T00:00:00+05:30')).toEqual({ price: 299, compareAt: null, isLaunch: false })
   })
 
   it('lists exactly the five colour themes', () => {
